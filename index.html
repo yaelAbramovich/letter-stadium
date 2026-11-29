@@ -252,38 +252,41 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .gc .gs{position:absolute;top:0;right:2px;font-size:20px;line-height:1;padding:2px 3px;color:#c2c9c4}.gc.fo .gs{color:#f5a800}
 .journey{margin:0 0 8px;flex-shrink:0;position:relative}
 .journey .jhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin:2px 4px 6px}.journey .jhead small{font-size:13px;opacity:.85}
-.jmapw{position:relative;width:100%;aspect-ratio:360/1400;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.35);direction:ltr}
+.jmapw{position:relative;width:100%;aspect-ratio:360/1400;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.12);direction:ltr}
 .jmapw>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mn{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:4px solid #fff;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;
-  background:radial-gradient(circle at 35% 28%,#9be4ff 0,#2c9be6 45%,#1565b8 100%);box-shadow:0 5px 0 #0d4a8a,0 7px 10px rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.35);padding:0}
-.mn.fut{background:radial-gradient(circle at 35% 28%,#d8dde0 0,#9aa3a8 55%,#6c767c 100%);box-shadow:0 5px 0 #4b545a,0 7px 10px rgba(0,0,0,.3);font-size:28px}
-.mn.cur{width:84px;height:84px;font-size:40px;z-index:3;animation:mnPulse 1.4s ease-in-out infinite}
-.mn.done{background:radial-gradient(circle at 35% 28%,#aef5c0 0,#2ee66b 45%,#17a24a 100%);box-shadow:0 5px 0 #0f7a36,0 7px 10px rgba(0,0,0,.35)}
-@keyframes mnPulse{50%{box-shadow:0 5px 0 #0d4a8a,0 0 0 8px rgba(255,214,10,.85),0 0 26px 10px rgba(255,214,10,.7)}}
-.mn .mst{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:18px;letter-spacing:1px;color:#ffd60a;text-shadow:0 2px 0 #b07a00,0 0 4px rgba(0,0,0,.4);white-space:nowrap;pointer-events:none}
-.mn .mlab{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:#fff;color:var(--ink);border-radius:12px;padding:2px 10px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.3);direction:rtl;pointer-events:none}
-.mn.done .mlab{font-size:11px;padding:1px 8px;opacity:.9}
-.mn .mnum{position:absolute;top:-6px;left:-6px;min-width:24px;height:24px;border-radius:12px;background:#ffd60a;color:var(--ink);font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;text-shadow:none}
-.mgift{position:absolute;transform:translate(-50%,-50%);font-size:40px;line-height:1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4));animation:giftBob 1.6s ease-in-out infinite;pointer-events:none}
-.mgift.got{animation:none;font-size:30px}.mgift.big{font-size:64px}
-.mav{position:absolute;width:54px;transform:translate(-50%,-100%);z-index:4;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
-.mav svg{width:100%;height:auto;display:block;animation:avBounce .9s ease-in-out infinite}.mav.mv svg{animation:avHop .3s ease-in-out infinite}
-@keyframes avBounce{50%{transform:translateY(-6px)}}@keyframes avHop{50%{transform:translateY(-18px) rotate(6deg)}}
-.kp{position:absolute;width:46px;transform:translate(-50%,-50%);z-index:3;pointer-events:none;transition:transform .38s ease-out}
-.kp svg{width:100%;display:block;animation:kpSway 1.7s ease-in-out infinite alternate;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
-.kp.dl{transform:translate(-50%,-50%) translateX(-46px) rotate(-70deg)}.kp.dr{transform:translate(-50%,-50%) translateX(46px) rotate(70deg)}
-@keyframes kpSway{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
-.jball{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border:0;background:none;padding:0;font-size:30px;line-height:1;z-index:5;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
-.jball.ready{animation:ballBob 1s ease-in-out infinite;font-size:36px}
-.jball.fly{transition:left .7s cubic-bezier(.2,.7,.3,1),top .7s ease-in,transform .7s linear;transform:translate(-50%,-50%) scale(.6) rotate(720deg)}
-.jnet{position:absolute;z-index:2;pointer-events:none;border-radius:4px}
+.mn{position:absolute;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#eef3ef;font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+  background:linear-gradient(160deg,#27392f,#0e1812);box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.mn.fut{border-color:rgba(255,255,255,.22);background:rgba(9,16,12,.72);box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.mn.fut svg{width:22px;height:22px;opacity:.75}
+.mn.done{border-color:#d4af37;color:#f0d98a}
+.mn.cur{width:76px;height:76px;font-size:34px;z-index:3;border:3px solid #f2cf5b;background:linear-gradient(160deg,#356b47,#10281a);color:#fff;animation:mnPulse 1.6s ease-in-out infinite}
+@keyframes mnPulse{50%{box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 0 7px rgba(242,207,91,.28),0 0 26px 8px rgba(242,207,91,.5)}}
+.mn .mst{position:absolute;top:-19px;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:2px;color:#e8c458;text-shadow:0 1px 2px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
+.mn .mlab{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;background:rgba(8,14,11,.9);color:#f1f4f2;border:1px solid rgba(212,175,55,.55);border-radius:6px;padding:2px 9px;font-family:'Heebo',sans-serif;font-size:12px;font-weight:700;white-space:nowrap;direction:rtl;pointer-events:none}
+.mn.done .mlab{font-size:11px;opacity:.85}.mn.cur .mlab{font-size:13px;margin-top:8px}
+.mgift{position:absolute;transform:translate(-50%,-50%);width:26px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55));animation:giftBob 2s ease-in-out infinite;pointer-events:none}
+.mgift svg{display:block;width:100%}
+.mgift.got{animation:none;width:26px;height:26px;border-radius:50%;background:rgba(8,14,11,.85);border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center}.mgift.got svg{width:15px}
+.mav{position:absolute;width:50px;transform:translate(-50%,-100%);z-index:4;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;filter:drop-shadow(0 5px 3px rgba(0,0,0,.55))}
+.mav svg{width:100%;height:auto;display:block;animation:avBounce 1.1s ease-in-out infinite}.mav.mv svg{animation:avHop .3s ease-in-out infinite}
+@keyframes avBounce{50%{transform:translateY(-4px)}}@keyframes avHop{50%{transform:translateY(-14px) rotate(5deg)}}
+.kp{position:absolute;width:40px;transform:translate(-50%,-50%);z-index:3;pointer-events:none;transition:transform .38s ease-out}
+.kp svg{width:100%;display:block;animation:kpSway 1.9s ease-in-out infinite alternate;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.kp.dl{transform:translate(-50%,-50%) translateX(-46px) rotate(-72deg)}.kp.dr{transform:translate(-50%,-50%) translateX(46px) rotate(72deg)}
+@keyframes kpSway{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
+.jball{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border:0;background:none;padding:0;z-index:5;cursor:pointer;filter:drop-shadow(0 4px 3px rgba(0,0,0,.55))}
+.jball svg{width:100%;height:100%;display:block}
+.jball.ready{animation:ballBob 1s ease-in-out infinite}
+.jball.fly{transition:left .7s cubic-bezier(.2,.7,.3,1),top .7s ease-in,transform .7s linear;transform:translate(-50%,-50%) scale(.62) rotate(720deg)}
+.jnet{position:absolute;z-index:2;pointer-events:none;border-radius:3px}
 .jmapw.scored .jnet{animation:netFlash .5s ease-in-out 4}
-@keyframes netFlash{50%{background:rgba(255,255,255,.65);box-shadow:0 0 22px 8px rgba(255,255,255,.8)}}
-.jgoal{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%) rotate(-6deg);z-index:8;font-family:'Fredoka',sans-serif;font-weight:700;font-size:48px;white-space:nowrap;color:#ffd60a;-webkit-text-stroke:2px #b07a00;text-shadow:0 5px 0 #7a5200,0 0 16px rgba(0,0,0,.5);animation:goalPop .6s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;direction:rtl}
-@keyframes goalPop{from{transform:translate(-50%,-50%) scale(0) rotate(-6deg)}to{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}}
+@keyframes netFlash{50%{background:rgba(255,255,255,.55);box-shadow:0 0 22px 8px rgba(255,255,255,.7)}}
+.jgoal{position:absolute;left:0;right:0;top:11.5%;z-index:8;text-align:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:44px;letter-spacing:2px;color:#fff;background:linear-gradient(90deg,transparent,rgba(6,12,9,.92) 15%,rgba(6,12,9,.92) 85%,transparent);border-top:3px solid #d4af37;border-bottom:3px solid #d4af37;padding:4px 0;animation:goalIn .5s cubic-bezier(.2,1.2,.4,1) both;pointer-events:none;direction:rtl}
+@keyframes goalIn{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
 .mav.kick svg{animation:avKick .4s ease-out 1}
-@keyframes avKick{40%{transform:translateY(-16px) rotate(-8deg)}}
-.jgo{position:sticky;bottom:10px;z-index:6;margin:8px 0 0}
+@keyframes avKick{40%{transform:translateY(-14px) rotate(-7deg)}}
+@keyframes ballBob{50%{transform:translate(-50%,calc(-50% - 8px))}}@keyframes giftBob{50%{transform:translate(-50%,calc(-50% - 6px))}}
+.journey .jgo.btn{position:sticky;bottom:10px;z-index:6;margin:8px 0 0;background:linear-gradient(#ecc95f,#b8902f);color:#1a1405;border:1px solid #f6e29a;box-shadow:0 4px 0 #6f5412,0 10px 22px rgba(0,0,0,.5);border-radius:12px;font-weight:900;letter-spacing:.3px;text-shadow:none}
 .cabinet{background:rgba(0,0,0,.25);border-radius:16px;padding:8px 12px;margin:0 0 8px;text-align:center;flex-shrink:0}
 .cabinet b{display:block;font-size:15px;margin-bottom:4px}.cabinet .shelf{font-size:30px;letter-spacing:4px;min-height:38px;border-bottom:5px solid #8d5a3b}
 .cabinet .shelf i{font-style:normal;opacity:.3}
@@ -1276,47 +1279,58 @@ let mapSVGCache = '';
 function mapSVG(){
   if (mapSVGCache) return mapSVGCache;
   const d = mapPathPts();
-  let o = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46b95a"/><stop offset="1" stop-color="#379e4c"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#mg)"/>`;
-  for (let y = 80; y < MH; y += 80) if (((y - 80) / 80) % 2) o += `<rect y="${y}" width="${MW}" height="80" fill="#000" opacity=".07"/>`; // mowed stripes
-  // behind the goal: the stand with the fans, and the dark ground
-  o += `<rect width="${MW}" height="80" fill="#1e5a30"/><rect width="${MW}" height="24" fill="#37474f"/>` + Array.from({ length: 34 }, (_, i) => `<circle cx="${8 + i * 10.4}" cy="${6 + (i % 2) * 11}" r="3.8" fill="${['#ff5252', '#ffd60a', '#fff', '#4aa3ff'][i % 4]}"/>`).join('');
+  let o = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8040"/><stop offset="1" stop-color="#256c34"/></linearGradient>
+<radialGradient id="vg" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<radialGradient id="fl" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0"/></filter>
+<filter id="glow" x="-20%" y="-5%" width="140%" height="110%"><feGaussianBlur stdDeviation="5"/></filter></defs><rect width="${MW}" height="${MH}" fill="url(#mg)"/>`;
+  for (let y = 80; y < MH; y += 80) o += `<rect y="${y}" width="${MW}" height="80" fill="${((y - 80) / 80) % 2 ? '#000' : '#fff'}" opacity="${((y - 80) / 80) % 2 ? .08 : .045}"/>`; // mowed stripes
+  o += `<rect y="80" width="${MW}" height="${MH - 80}" filter="url(#grain)" opacity=".55"/>`;
+  // behind the goal: dark stand with the crowd
+  o += `<rect width="${MW}" height="80" fill="#0e1a14"/><rect width="${MW}" height="26" fill="#1b252b"/>`
+    + Array.from({ length: 62 }, (_, i) => `<circle cx="${6 + (i % 31) * 11.6}" cy="${6 + Math.floor(i / 31) * 11}" r="3.2" fill="${['#8c2f39', '#c7b26a', '#aab4bb', '#35507a', '#d9d9d9'][(i * 7 + (i >> 2)) % 5]}" opacity=".85"/>`).join('')
+    + `<rect y="26" width="${MW}" height="6" fill="#0a0f0c"/><rect y="28" width="${MW}" height="3" fill="#d4af37" opacity=".7"/>`;
   // pitch lines
-  o += `<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><rect x="8" y="80" width="344" height="1312"/><line x1="8" y1="736" x2="352" y2="736"/><circle cx="180" cy="736" r="70"/>`
+  o += `<g fill="none" stroke="#eef5ee" stroke-width="3" stroke-linecap="round" opacity=".85"><rect x="8" y="80" width="344" height="1312"/><line x1="8" y1="736" x2="352" y2="736"/><circle cx="180" cy="736" r="70"/>`
     + `<rect x="60" y="80" width="240" height="190"/><rect x="125" y="80" width="110" height="60"/><path d="M137 270 A70 70 0 0 0 223 270"/>`
     + `<rect x="60" y="1202" width="240" height="190"/><rect x="125" y="1332" width="110" height="60"/><path d="M137 1202 A70 70 0 0 1 223 1202"/>`
     + `<path d="M8 94 A14 14 0 0 0 22 80"/><path d="M338 80 A14 14 0 0 0 352 94"/><path d="M22 1392 A14 14 0 0 0 8 1378"/><path d="M352 1378 A14 14 0 0 0 338 1392"/></g>`
-    + `<circle cx="180" cy="736" r="5" fill="#fff" opacity=".9"/><circle cx="180" cy="${JBALL[1] - 8}" r="4.5" fill="#fff" opacity=".9"/>`;
-  // the goal with its net
-  o += `<rect x="120" y="24" width="120" height="56" fill="#fff" opacity=".14"/><g stroke="#fff" stroke-width="1.4" opacity=".6">` + Array.from({ length: 11 }, (_, i) => `<line x1="${130 + i * 10}" y1="24" x2="${130 + i * 10}" y2="80"/>`).join('') + Array.from({ length: 4 }, (_, i) => `<line x1="120" y1="${38 + i * 14}" x2="240" y2="${38 + i * 14}"/>`).join('') + `</g>`
-    + `<path d="M120 80 V24 H240 V80" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
-  // the route: a wide faint band with a dashed line, like a play drawn on a tactics board
-  o += `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 13" stroke-linecap="round" opacity=".92"/>`;
-  // corner flags, and a few cones along the sidelines
-  [[8, 80, 1], [352, 80, -1], [8, 1392, 1], [352, 1392, -1]].forEach(([x, y, s]) => { const t = y < 700 ? y : y - 34; o += `<rect x="${x - 1.5}" y="${t}" width="3" height="34" fill="#fff"/><polygon points="${x + 1.5 * s},${t} ${x + 20 * s},${t + 7} ${x + 1.5 * s},${t + 14}" fill="#ff4d4d"/>`; });
-  [[28, 600], [332, 880], [30, 1130], [330, 380]].forEach(([x, y]) => { o += `<polygon points="${x},${y - 14} ${x - 8},${y + 8} ${x + 8},${y + 8}" fill="#ff922b"/><rect x="${x - 9}" y="${y + 8}" width="18" height="3" rx="1.5" fill="#e8590c"/><rect x="${x - 4}" y="${y - 2}" width="8" height="3" fill="#fff"/>`; });
+    + `<circle cx="180" cy="736" r="4.5" fill="#eef5ee" opacity=".85"/><circle cx="180" cy="${JBALL[1] - 8}" r="4" fill="#eef5ee" opacity=".85"/>`;
+  // the goal: posts, crossbar and net
+  o += `<rect x="120" y="32" width="120" height="48" fill="#000" opacity=".35"/><g stroke="#fff" stroke-width="1" opacity=".5">` + Array.from({ length: 25 }, (_, i) => `<line x1="${120 + i * 5}" y1="32" x2="${120 + i * 5}" y2="80"/>`).join('') + Array.from({ length: 9 }, (_, i) => `<line x1="120" y1="${32 + i * 6}" x2="240" y2="${32 + i * 6}"/>`).join('') + `</g>`
+    + `<path d="M120 80 V32 H240 V80" fill="none" stroke="#f4f4f4" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M118 80 V30 H242 V80" fill="none" stroke="#000" stroke-width="1" opacity=".35"/>`;
+  // the route: a glowing tactical line
+  o += `<path d="${d}" fill="none" stroke="#f2cf5b" stroke-opacity=".5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/><path d="${d}" fill="none" stroke="#fff3c2" stroke-width="2.6" stroke-dasharray="10 8" stroke-linecap="round"/>`;
+  // corner flags
+  [[8, 80, 1], [352, 80, -1], [8, 1392, 1], [352, 1392, -1]].forEach(([x, y, s]) => { const t = y < 700 ? y : y - 30; o += `<rect x="${x - 1}" y="${t}" width="2" height="30" fill="#e8e8e8"/><polygon points="${x + s},${t} ${x + 14 * s},${t + 5} ${x + s},${t + 10}" fill="#d6453d"/>`; });
+  o += `<rect width="${MW}" height="${MH}" fill="url(#vg)"/><rect width="${MW}" height="260" fill="url(#fl)"/>`;
   mapSVGCache = o; return o;
 }
-const keeperSVG = () => '<svg viewBox="0 0 48 64"><line x1="13" y1="22" x2="4" y2="9" stroke="#ff9800" stroke-width="6" stroke-linecap="round"/><line x1="35" y1="22" x2="44" y2="9" stroke="#ff9800" stroke-width="6" stroke-linecap="round"/><circle cx="4" cy="8" r="5.5" fill="#76ff03" stroke="#2e7d32" stroke-width="1.5"/><circle cx="44" cy="8" r="5.5" fill="#76ff03" stroke="#2e7d32" stroke-width="1.5"/><rect x="12" y="17" width="24" height="23" rx="7" fill="#ff9800"/><circle cx="24" cy="10" r="8" fill="#ffcc99"/><path d="M16 8 Q24 -1 32 8 Q24 4 16 8Z" fill="#5d4037"/><rect x="13" y="38" width="22" height="10" rx="3" fill="#263238"/><rect x="14" y="47" width="8" height="12" fill="#ffcc99"/><rect x="26" y="47" width="8" height="12" fill="#ffcc99"/><rect x="12" y="58" width="11" height="5" rx="2" fill="#212121"/><rect x="25" y="58" width="11" height="5" rx="2" fill="#212121"/></svg>';
+const keeperSVG = () => '<svg viewBox="0 0 48 72"><ellipse cx="24" cy="68" rx="14" ry="3" fill="#000" opacity=".3"/><rect x="15" y="52" width="7" height="14" fill="#cddc00"/><rect x="26" y="52" width="7" height="14" fill="#cddc00"/><rect x="13" y="65" width="10" height="5" rx="2" fill="#111"/><rect x="25" y="65" width="10" height="5" rx="2" fill="#111"/><path d="M13 20 L4 34 L8 38 L16 27Z" fill="#cddc00"/><path d="M35 20 L44 34 L40 38 L32 27Z" fill="#cddc00"/><path d="M13 20 Q24 15 35 20 L33 43 H15Z" fill="#cddc00"/><path d="M19 22 L24 28 L29 22" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><path d="M15 42 H33 L35 55 H25 L24 50 L23 55 H13Z" fill="#141414"/><circle cx="5" cy="38" r="4.8" fill="#f2f2f2" stroke="#333" stroke-width="1.2"/><circle cx="43" cy="38" r="4.8" fill="#f2f2f2" stroke="#333" stroke-width="1.2"/><rect x="21" y="14" width="6" height="6" fill="#d9a77f"/><circle cx="24" cy="10" r="7.2" fill="#e0b08a"/><path d="M16.8 9 Q17 2 24 2.5 Q31 2 31.2 9 Q24 5.5 16.8 9Z" fill="#2b1d12"/></svg>';
+const ballSVG = () => '<svg viewBox="0 0 40 40"><defs><radialGradient id="bgr" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".65" stop-color="#e4e4e4"/><stop offset="1" stop-color="#9c9c9c"/></radialGradient><clipPath id="bcl"><circle cx="20" cy="20" r="18"/></clipPath></defs><circle cx="20" cy="20" r="18" fill="url(#bgr)"/><g clip-path="url(#bcl)" fill="#1a1a1a"><polygon points="20,12.5 26.6,17.3 24.1,25.1 15.9,25.1 13.4,17.3"/><polygon points="20,2 24,3.5 22.5,8 17.5,8 16,3.5"/><polygon points="36,12 38.5,17 34,20 30,16.5 31.5,12"/><polygon points="31,33 28,37 23,35 22.5,30.5 27,29"/><polygon points="9,33 13,29 17.5,30.5 17,35 12,37"/><polygon points="4,12 8.5,12 10,16.5 6,20 1.5,17"/></g><g stroke="#1a1a1a" stroke-width="1" fill="none"><path d="M20 12.5 V8M26.6 17.3 L30 16.5M24.1 25.1 L27 29M15.9 25.1 L13 29M13.4 17.3 L10 16.5"/></g><circle cx="20" cy="20" r="18" fill="none" stroke="#555" stroke-width=".8"/></svg>';
+const lockSVG = () => '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" fill="#9aa7a0"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9aa7a0" stroke-width="2.4"/></svg>';
+const checkSVG = () => '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#e8c458" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const packSVG = () => '<svg viewBox="0 0 30 40"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset="1" stop-color="#b8892b"/></linearGradient></defs><rect x="2" y="2" width="26" height="36" rx="4" fill="url(#cg)" stroke="#fff3c4" stroke-width="1.5"/><path d="M15 11l2.6 5.4 5.9.8-4.3 4.1 1 5.9L15 24.4l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="#6e5012"/></svg>';
 let jShown = null, jScroll = true; // jShown: the stop the avatar was last shown at (so it can hop to the new one); jScroll: scroll the map to the current stop
 function renderJourney(){
   const box = $('journey'), j = ensureJourney(), steps = jSteps(j), me = curPlayer(); box.textContent = '';
   const pending = j.step >= 9, curGame = steps[j.step], pct = (x, y) => `left:${(x / MW * 100).toFixed(2)}%;top:${(y / MH * 100).toFixed(2)}%`;
-  const head = mk('div', 'jhead'); head.append(mk('span', '', '🗺️ המסלול שלי'), mk('small', '', pending ? '🎉 סיימתם את המסלול!' : `שלב ${j.step + 1} מתוך 9`)); box.appendChild(head);
+  const head = mk('div', 'jhead'); head.append(mk('span', '', 'המסלול שלי'), mk('small', '', pending ? 'המסלול הושלם – זמן לבעוט לשער!' : `שלב ${j.step + 1} מתוך 9`)); box.appendChild(head);
   const w = mk('div', 'jmapw'); w.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="none">${mapSVG()}</svg>`; box.appendChild(w);
   // gifts on the path where a card is given, and the big prize at the goal
-  [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : ''), i < j.step ? '✅' : '🎁'); g.style.cssText = pct((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); w.appendChild(g); });
+  [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : '')); g.innerHTML = i < j.step ? checkSVG() : packSVG(); g.style.cssText = pct((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); w.appendChild(g); });
   // the goalkeeper in the goal, and the ball on the penalty spot (tap it, or the button, to shoot once the whole route is done)
   const net = mk('div', 'jnet'); net.style.cssText = `left:${(120 / MW * 100).toFixed(2)}%;top:${(24 / MH * 100).toFixed(2)}%;width:${(120 / MW * 100).toFixed(2)}%;height:${(56 / MH * 100).toFixed(2)}%`; w.appendChild(net);
   const kp = mk('div', 'kp'); kp.innerHTML = keeperSVG(); kp.style.cssText = pct(JKEEP[0], JKEEP[1]); w.appendChild(kp);
-  const ball = document.createElement('button'); ball.className = 'jball' + (pending ? ' ready' : ''); ball.textContent = '⚽'; ball.style.cssText = pct(JBALL[0], JBALL[1]); ball.setAttribute('aria-label', 'בעטו לשער');
+  const ball = document.createElement('button'); ball.className = 'jball' + (pending ? ' ready' : ''); ball.innerHTML = ballSVG(); ball.style.cssText = pct(JBALL[0], JBALL[1]); ball.setAttribute('aria-label', 'בעטו לשער');
   ball.onclick = () => pending ? scoreFinalGoal() : toast('קודם משלימים את כל המסלול ⚽'); w.appendChild(ball);
   const big = kp;
   let curNode = null;
   steps.forEach((g, i) => {
     const gi = gameInfo(g), n = document.createElement('button'), st = i < j.step ? 'done' : i === j.step ? 'cur' : 'fut';
     n.className = 'mn ' + st; n.style.cssText = pct(JPTS[i][0], JPTS[i][1]); n.setAttribute('aria-label', gi.title);
-    if (st === 'fut') n.textContent = '🔒';
-    else if (st === 'cur') { n.textContent = gi.icon; n.append(mk('span', 'mnum', i + 1), mk('span', 'mlab', gi.title)); curNode = n; }
+    if (st === 'fut') n.innerHTML = lockSVG();
+    else if (st === 'cur') { n.textContent = i + 1; n.append(mk('span', 'mlab', gi.title)); curNode = n; }
     else { n.textContent = i + 1; n.append(mk('span', 'mst', '★★★'), mk('span', 'mlab', gi.title)); }
     n.onclick = () => { if (st === 'cur') startJourneyStop(); else toast(st === 'done' ? 'השלב הזה כבר הושלם ✓' : 'עוד נעול 🔒 – קודם משלימים את המשחק הקודם'); };
     w.appendChild(n);
@@ -1327,7 +1341,7 @@ function renderJourney(){
   const from = jShown == null || jShown > j.step ? j.step : jShown; place(from);
   if (from < j.step) setTimeout(() => { av.classList.add('mv'); place(j.step); setTimeout(() => av.classList.remove('mv'), 1250); }, 500);
   jShown = j.step;
-  const go = mk('button', 'btn green jgo', pending ? '⚽ בעטו לשער!' : `▶ ${gameInfo(curGame).icon} ${gameInfo(curGame).title}`);
+  const go = mk('button', 'btn green jgo', pending ? 'בעיטה לשער!' : `המשך: ${gameInfo(curGame).title}`);
   go.onclick = () => pending ? scoreFinalGoal() : startJourneyStop(); box.appendChild(go);
   if (jScroll) { jScroll = false; setTimeout(() => { const t = curNode || av; if (t && $('home').classList.contains('on')) t.scrollIntoView({ block: 'center' }); }, 120); }
   // trophy cabinet
@@ -1344,7 +1358,7 @@ function scoreFinalGoal(){
   go.disabled = true; ball.classList.remove('ready'); av.classList.add('kick'); tone([260, 180], .08);
   const right = Math.random() < .5, tx = right ? 214 : 146;
   setTimeout(() => { ball.classList.add('fly'); ball.style.left = (tx / MW * 100).toFixed(2) + '%'; ball.style.top = (50 / MH * 100).toFixed(2) + '%'; kp.classList.add(right ? 'dl' : 'dr'); }, 250);
-  setTimeout(() => { w.classList.add('scored'); w.appendChild(mk('div', 'jgoal', 'גוווול! ⚽')); sGoal(); confetti(); tone([523, 659, 784, 1046, 1318], .12); }, 1000);
+  setTimeout(() => { w.classList.add('scored'); w.appendChild(mk('div', 'jgoal', 'גוווול!')); sGoal(); confetti(); tone([523, 659, 784, 1046, 1318], .12); }, 1000);
   setTimeout(() => { confetti(); sGoal(); }, 1900);
   setTimeout(() => { shooting = false; startPrize(); }, 3100);
 }
