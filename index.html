@@ -498,12 +498,12 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
     <div class="wlist" id="wList" style="margin-top:10px"></div>
   </div>
 
-  <div class="panel">
+  <div class="panel" id="pQuest">
     <h2>🎯 אתגרי הקלף</h2>
     <p style="margin:0 0 8px;font-size:13px;opacity:.85">לכל קלף יש 3 דרכים (שלושה אתגרים, אימון, בונוס). הראשונה שמסתיימת זוכה בקלף. אפשר להגריל דרכים חדשות לאותו קלף.</p>
     <button class="btn small" id="rerollQuest">🎲 הגרלת אתגרים חדשים</button>
   </div>
-  <div class="panel">
+  <div class="panel" id="pQlog">
     <h2>📋 יומן אתגרים</h2>
     <p style="margin:0 0 6px;font-size:13px;opacity:.85">מה כל משחק דיווח לאתגרים (20 האחרונים). לבדיקה אם משהו לא מסומן.</p>
     <pre id="qlogTxt" style="white-space:pre-wrap;direction:ltr;text-align:left;font-size:11px;margin:0 0 8px;max-height:220px;overflow:auto"></pre>
@@ -953,7 +953,7 @@ document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click'
 const GAMES = [
   { id: 'penalty', icon: '🥅', title: 'פנדלים', desc: 'שומעים שם של אות או מילה ובועטים לשער עם האות הנכונה. כמה שיותר מהר.', rec: 'time' },
   { id: 'fast', icon: '⏱️', title: 'מתקפה מהירה', desc: '45 שניות. כמה שערים תספיק להבקיע? אפשר לשבור שיא פעם אחר פעם!', rec: 'score' },
-  { id: 'memory', icon: '👕', title: 'חולצות תאומות', desc: 'הופכים חולצות ומוצאים זוגות: אות גדולה ואות קטנה.', rec: 'time' },
+  { id: 'memory', icon: '👕', title: 'חולצות תואמות', desc: 'הופכים חולצות ומוצאים זוגות: אות גדולה ואות קטנה.', rec: 'time' },
   { id: 'maze', icon: '🧩', title: 'מבוך אותיות', desc: 'מובילים את הכדור לשער, רק דרך האות הנכונה. צעד אחד לא נכון וחוזרים להתחלה!', rec: 'time' },
   { id: 'hunt', icon: '🔎', title: 'ציד האות', desc: 'מוצאים את כל האותיות והמילים שמתחילות באות המבוקשת.', rec: 'time' },
   { id: 'catch', icon: '🧤', title: 'תופסים כדורים', desc: 'מזיזים את הכפפה ותופסים רק את האות שנשמעת.', rec: 'time' },
@@ -972,6 +972,10 @@ function recLine(g){
   if (!v) return lbl.replace('השיא שלך', 'עוד אין שיא') + ' – בואו נקבע אחד!';
   return `${lbl}: ${g.rec === 'score' ? v + ' שערים' : fmt(v)}`;
 }
+// Only these games are shown, in this order. The other games (fast, maze, whunt, words, vocab) stay in GAMES and in the code: add an id here to bring one back.
+const VISIBLE_GAMES = ['penalty', 'memory', 'hunt', 'catch', 'catchw', 'wmem', 'wsearch', 'flash'];
+// The card challenges (3 challenges / practice / bonus) are switched off for now; the journey map replaces them. Set to true to bring them back.
+const QUESTS_ENABLED = false;
 function refreshHome(){
   const r = state.records, me = curPlayer();
   $('stGoals').textContent = r.goals; $('stBest').textContent = r.bestScore; $('stStreak').textContent = r.bestStreak;
@@ -981,7 +985,7 @@ function refreshHome(){
   const mb = $('meBadge'); mb.textContent = '';
   if (me) { const sv = document.createElement('span'); sv.innerHTML = shirtSVG(me.color, me.num); const nm = document.createElement('span'); nm.textContent = me.name; const sm = document.createElement('small'); sm.textContent = '▾ החלפת שחקן'; mb.append(sv, nm, sm); }
   const gl = $('gList'); gl.textContent = '';
-  GAMES.forEach(g => {
+  VISIBLE_GAMES.map(id => GAMES.find(g => g.id === id)).filter(Boolean).forEach(g => {
     const b = document.createElement('button'); b.className = 'gcard'; b.dataset.mode = g.id;
     b.innerHTML = `<div class="gi">${g.icon}</div><h3>${esc(g.title)}</h3><p>${esc(g.desc)}</p><span class="rec2">${esc(recLine(g))}</span>`;
     b.onclick = () => startGame(g.id); gl.appendChild(b);
@@ -1047,6 +1051,7 @@ const gameInfo = (id) => GAMES.find(g => g.id === id) || { icon: '🎮', title: 
 const bonusInfo = (q, tier) => q.bo.type === 'perfect' ? { icon: '⭐', label: 'משחקים מושלמים', need: PERFECT_NEED[tier] } : { icon: '⭐', label: 'מילים חדשות', need: NEWWORDS_NEED[tier] };
 // Called when a game ends. Returns { card, msg }: the card is set when one of the three routes is completed.
 function questCheck(game, m = {}){
+  if (!QUESTS_ENABLED) return { card: null, msg: '' };
   const res = questCheck1(game, m);
   try { state.qlog.push({ t: Date.now(), g: game, m: JSON.stringify(m).slice(0, 90), r: (state.quest ? state.quest.card + ' ' + state.quest.ch.map(x => x.g + (x.done ? '✔' : '·')).join(',') : 'ללא') + ' → ' + (res.msg || '').replace(/\n/g, ' / ').slice(0, 100) }); if (state.qlog.length > 20) state.qlog.splice(0, state.qlog.length - 20); } catch (_) {}
   return res;
@@ -1073,7 +1078,8 @@ function questCheck1(game, m){
   return { card: colHave(target.col) === COLLECTIONS[target.col].cards.length ? Object.assign({}, target, { completes: target.col }) : target, msg: '🎉 קיבלתם את הקלף! הדרך: ' + won };
 }
 function renderQuest(){
-  const box = $('quest'), q = ensureQuest(); box.textContent = '';
+  const box = $('quest'); if (!QUESTS_ENABLED) { box.textContent = ''; box.hidden = true; return; }
+  const q = ensureQuest(); box.textContent = '';
   if (!q) { box.hidden = true; return; }
   box.hidden = false;
   const c = cardOf(q), tier = c.rar, bi = bonusInfo(q, tier), prNeed = PRACTICE_NEED[tier];
@@ -1139,7 +1145,7 @@ let viewCol = 0;
 function openCards(idx){ const ai = activeCol(); viewCol = idx != null ? idx : ai < 0 ? COLLECTIONS.length - 1 : ai; renderCards(); show('cards'); }
 function renderCards(){
   const ai = activeCol(), last = ai < 0 ? COLLECTIONS.length - 1 : ai; // collections after `last` are still locked (but he can look at them)
-  const col = COLLECTIONS[viewCol], have = colHave(viewCol), done = have === col.cards.length, locked = viewCol > last, nextId = state.quest ? state.quest.card : '';
+  const col = COLLECTIONS[viewCol], have = colHave(viewCol), done = have === col.cards.length, locked = viewCol > last, nextId = QUESTS_ENABLED && state.quest ? state.quest.card : '';
   $('cardTabs').innerHTML = COLLECTIONS.map((c, i) => `<button data-c="${i}"${i === viewCol ? ' class="on"' : ''}>${i > last ? '🔒' : colHave(i) === c.cards.length ? '✅' : c.icon} ${c.title}</button>`).join('');
   $('cardsSub').textContent = locked ? `🔒 האוסף הזה ייפתח אחרי שתסיימו את "${COLLECTIONS[viewCol - 1].title}". ככה הוא נראה:` : `אספתם ${have} מתוך ${col.cards.length} ${col.what}. הקלפים האפורים עוד מחכים לכם!`;
   $('cardGrid').innerHTML = (done ? '<div class="cdone" style="grid-column:1/-1">🏆 האוסף שלם! 🏆</div>' : '') + col.cards.map(c => `<div>${state.cards.includes(c.id) ? cardSVG(c, true) : lockedCard(c, !locked && c.id === nextId)}</div>`).join('');
@@ -1763,6 +1769,7 @@ function renderCoverage(){
 }
 $('resetStats').onclick = () => { if (confirm('לאפס את הסטטיסטיקה של המילים?')) { state.wstats = {}; save(); renderCoverage(); toast('אופס'); } };
 function renderParents(){
+  $('pQuest').hidden = $('pQlog').hidden = !QUESTS_ENABLED;
   renderVoices(); renderCoverage(); renderGuesses(); renderQlog();
   const lp = $('letterPick'); lp.textContent = '';
   ALPHA.forEach(l => {
