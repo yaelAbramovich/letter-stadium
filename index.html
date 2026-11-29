@@ -252,6 +252,12 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .gc .gs{position:absolute;top:0;right:2px;font-size:20px;line-height:1;padding:2px 3px;color:#c2c9c4}.gc.fo .gs{color:#f5a800}
 .journey{margin:0 0 8px;flex-shrink:0;position:relative}
 .journey .jhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin:2px 4px 6px}.journey .jhead small{font-size:13px;opacity:.85}
+#home[data-tab=map] [data-t=games],#home[data-tab=games] [data-t=map]{display:none!important}
+#hnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:rgba(6,16,10,.97);border-top:1px solid rgba(212,175,55,.45);padding-bottom:var(--sab);box-shadow:0 -6px 18px rgba(0,0,0,.45)}
+body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) + 84px)}
+#hnav button{flex:1;padding:8px 2px 7px;font-size:12px;font-weight:800;color:#9fb3a6;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;font-family:inherit}
+#hnav button span{font-size:24px;line-height:1.1;filter:grayscale(.8) brightness(.9)}#hnav small{position:absolute;top:3px;left:calc(50% + 10px);background:#d4af37;color:#1a1405;border-radius:9px;padding:0 5px;font-size:10px;font-weight:900;line-height:16px}#hnav small:empty{display:none}
+#hnav button.on{color:#f2cf5b}#hnav button.on span{filter:none}#hnav button.on::before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#f2cf5b}
 .jmapw{position:relative;width:100%;aspect-ratio:360/1400;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.12);direction:ltr}
 .jmapw>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mn{position:absolute;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 7px 12px rgba(0,0,0,.5)}
@@ -329,7 +335,7 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .parent-link{margin-top:auto;background:none;border:0;color:rgba(255,255,255,.6);font-size:14px;padding:14px;flex-shrink:0}
 </style>
 </head>
-<body>
+<body class="onhome">
 
 <!-- HOME -->
 <section id="home" class="screen on">
@@ -341,16 +347,15 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
     <div class="stat"><b id="stBest">0</b><span>שיא משחק</span></div>
     <div class="stat"><b id="stStreak">0</b><span>רצף שיא</span></div>
   </div>
-  <div class="journey" id="journey"></div>
-  <div class="quest" id="quest"></div>
-  <div class="cnt"><span>כמה סיבובים בכל משחק?</span><small>פנדלים, תופסים כדורים, כרטיסיות ועוד</small><div id="cntBtns"></div></div>
-  <div class="cabinet" id="cabinet"></div>
-  <p class="jfree">🎮 משחק חופשי (לא נספר במסלול)</p>
-  <div class="glist" id="gList"></div>
-  <button class="btn" id="toBook" style="background:#7fd1ff;box-shadow:0 6px 0 #3a97cc">📖 ספר האותיות</button>
-  <button class="btn" id="toCards" style="background:#ff9ff3;box-shadow:0 6px 0 #c06bb5">⭐ הקלפים שלי</button>
-  <button class="parent-link" id="toParents">⚙️ אזור הורים</button>
+  <div class="journey" id="journey" data-t="map"></div>
+  <div class="quest" id="quest" data-t="map"></div>
+  <div class="cnt" data-t="games"><span>כמה סיבובים בכל משחק?</span><small>פנדלים, תופסים כדורים, כרטיסיות ועוד</small><div id="cntBtns"></div></div>
+  <div class="cabinet" id="cabinet" data-t="map"></div>
+  <p class="jfree" data-t="games">🎮 משחק חופשי (לא נספר במסלול)</p>
+  <div class="glist" id="gList" data-t="games"></div>
+  <button class="parent-link" id="toParents" data-t="games">⚙️ אזור הורים</button>
 </section>
+<nav id="hnav"><button data-tab="map"><span>🗺️</span>מפה</button><button data-tab="games"><span>🎮</span>משחקים</button><button id="navCards"><span>⭐</span>קלפים <small id="navCardsN"></small></button><button id="navBook"><span>📖</span>ספר האותיות</button></nav>
 
 <!-- PLAYERS -->
 <section id="players" class="screen">
@@ -932,7 +937,7 @@ function sanitize(d){
 }
 
 /* ---------- UI helpers ---------- */
-function show(id){ document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0,0); }
+function show(id){ document.body.classList.toggle('onhome', id === 'home'); document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0,0); }
 let toastT;
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2600); }
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -1096,7 +1101,8 @@ function refreshHome(){
   const r = state.records, me = curPlayer();
   $('stGoals').textContent = r.goals; $('stBest').textContent = r.bestScore; $('stStreak').textContent = r.bestStreak;
   { const ai = activeCol(), col = COLLECTIONS[ai < 0 ? COLLECTIONS.length - 1 : ai];
-    $('toCards').textContent = ai < 0 ? '🏆 כל האוספים שלמים!' : `${col.icon} האוסף שלי: ${col.title} (${colHave(ai)}/${col.cards.length})`; }
+    $('navCardsN').textContent = ai < 0 ? '🏆' : `${colHave(ai)}/${col.cards.length}`; }
+  setHomeTab(homeTab);
   renderCount(); renderQuest(); renderJourney();
   const mb = $('meBadge'); mb.textContent = '';
   if (me) { const sv = document.createElement('span'); sv.innerHTML = shirtSVG(me.color, me.num); const nm = document.createElement('span'); nm.textContent = me.name; const sm = document.createElement('small'); sm.textContent = '▾ החלפת שחקן'; mb.append(sv, nm, sm); }
@@ -1261,7 +1267,7 @@ function journeyAdvance(game, finished){
   const msg = prize ? '🏁 סיימתם את כל המסלול! הפרס הגדול מחכה לכם!' : `🗺️ שלב ${j.step} מתוך 9 הושלם!` + (gi ? ` הבא: ${gi.icon} ${gi.title}` : '') + (rw === 'card' ? (card ? '\n🃏 קלף חדש!' : '') : '');
   return { card, msg, prize };
 }
-function startJourneyStop(){
+function startJourneyStop(){ homeTab = 'map';
   ensureAudio(); const j = ensureJourney(), g = jSteps(j)[j.step]; if (!g) return;
   if (g === 'flash') { lastMode = 'flash'; startFlashSet('all'); } else startGame(g);
 }
@@ -1443,8 +1449,15 @@ function showResult({ ball, title, text, ms, score, scoreLbl, timeNote, card, ce
 }
 $('again').onclick = () => startGame(lastMode);
 $('resCards').onclick = () => openCards();
-$('toCards').onclick = () => openCards();
-$('toBook').onclick = () => { renderBook(); show('book'); };
+$('navCards').onclick = () => openCards();
+$('navBook').onclick = () => { renderBook(); show('book'); };
+// bottom tabs on the home screen: the map (journey) and the games (free play)
+let homeTab = 'map';
+function setHomeTab(t, scroll){
+  homeTab = t; $('home').dataset.tab = t; document.querySelectorAll('#hnav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  if (scroll) { const h = $('home'); if (t === 'map') setTimeout(() => { const c = document.querySelector('.mn.cur') || document.querySelector('.mav'); if (c) c.scrollIntoView({ block: 'center' }); }, 30); else h.scrollTop = 0; }
+}
+document.querySelectorAll('#hnav [data-tab]').forEach(b => b.onclick = () => setHomeTab(b.dataset.tab, true));
 let viewCol = 0;
 function openCards(idx){ const ai = activeCol(); viewCol = idx != null ? idx : ai < 0 ? COLLECTIONS.length - 1 : ai; renderCards(); show('cards'); }
 function renderCards(){
