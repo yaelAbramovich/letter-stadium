@@ -254,14 +254,15 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .journey .jhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin:2px 4px 6px}.journey .jhead small{font-size:13px;opacity:.85}
 .jmapw{position:relative;width:100%;aspect-ratio:360/1400;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.12);direction:ltr}
 .jmapw>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.mn{position:absolute;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#eef3ef;font-family:'Fredoka',sans-serif;font-weight:600;font-size:31px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
-  background:linear-gradient(160deg,#27392f,#0e1812);box-shadow:0 6px 14px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
-.mn.fut{border-color:rgba(255,255,255,.22);background:rgba(9,16,12,.72);box-shadow:0 4px 10px rgba(0,0,0,.45)}
-.mn.fut svg{width:30px;height:30px;opacity:.75}
-.mn.done{border-color:#d4af37;color:#f0d98a}
-.mn.cur{width:98px;height:98px;font-size:44px;z-index:3;border:3px solid #f2cf5b;background:linear-gradient(160deg,#356b47,#10281a);color:#fff;animation:mnPulse 1.6s ease-in-out infinite}
-@keyframes mnPulse{50%{box-shadow:0 6px 14px rgba(0,0,0,.6),0 0 0 7px rgba(242,207,91,.28),0 0 26px 8px rgba(242,207,91,.5)}}
-.mn .mst{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:18px;letter-spacing:2px;color:#e8c458;text-shadow:0 1px 2px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
+.mn{position:absolute;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 7px 12px rgba(0,0,0,.5)}
+.mn>svg:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mn .mnn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44%;height:44%;border-radius:50%;background:rgba(8,14,11,.86);color:#f0d98a;border:1.5px solid #d4af37;font-family:'Fredoka',sans-serif;font-weight:600;font-size:23px;line-height:1;display:flex;align-items:center;justify-content:center}
+.mn .mnn svg{width:55%;height:55%;display:block}
+.mn.done{box-shadow:0 0 0 3px #d4af37,0 7px 12px rgba(0,0,0,.5)}
+.mn.cur{width:104px;height:104px;z-index:3;box-shadow:0 0 0 4px #f2cf5b,0 7px 12px rgba(0,0,0,.5);animation:mnPulse 1.6s ease-in-out infinite}.mn.cur .mnn{font-size:32px;color:#fff;border-color:#f2cf5b}
+.mn.fut{box-shadow:0 5px 10px rgba(0,0,0,.45)}.mn.fut>svg:first-child{filter:grayscale(1) brightness(.5)}.mn.fut .mnn{border-color:rgba(255,255,255,.3);background:rgba(8,14,11,.8)}
+@keyframes mnPulse{50%{box-shadow:0 0 0 4px #f2cf5b,0 0 0 11px rgba(242,207,91,.28),0 0 28px 12px rgba(242,207,91,.55)}}
+.mn .mst{position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-size:18px;letter-spacing:2px;color:#e8c458;text-shadow:0 1px 2px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
 .mn .mlab{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;background:rgba(8,14,11,.9);color:#f1f4f2;border:1px solid rgba(212,175,55,.55);border-radius:7px;padding:3px 11px;font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;white-space:nowrap;direction:rtl;pointer-events:none}
 .mn.done .mlab{font-size:12px;opacity:.9}.mn.cur .mlab{font-size:16px;margin-top:8px}
 .mgift{position:absolute;transform:translate(-50%,-50%);width:46px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55));animation:giftBob 2s ease-in-out infinite;pointer-events:none}
@@ -1329,15 +1330,16 @@ function renderJourney(){
   steps.forEach((g, i) => {
     const gi = gameInfo(g), n = document.createElement('button'), st = i < j.step ? 'done' : i === j.step ? 'cur' : 'fut';
     n.className = 'mn ' + st; n.style.cssText = pct(JPTS[i][0], JPTS[i][1]); n.setAttribute('aria-label', gi.title);
-    if (st === 'fut') n.innerHTML = lockSVG();
-    else if (st === 'cur') { n.textContent = i + 1; n.append(mk('span', 'mlab', gi.title)); curNode = n; }
-    else { n.textContent = i + 1; n.append(mk('span', 'mst', '★★★'), mk('span', 'mlab', gi.title)); }
+    n.innerHTML = ballSVG(); const chip = mk('span', 'mnn'); n.appendChild(chip);
+    if (st === 'fut') chip.innerHTML = lockSVG();
+    else if (st === 'cur') { chip.textContent = i + 1; n.append(mk('span', 'mlab', gi.title)); curNode = n; }
+    else { chip.textContent = i + 1; n.append(mk('span', 'mst', '★★★'), mk('span', 'mlab', gi.title)); }
     n.onclick = () => { if (st === 'cur') startJourneyStop(); else toast(st === 'done' ? 'השלב הזה כבר הושלם ✓' : 'עוד נעול 🔒 – קודם משלימים את המשחק הקודם'); };
     w.appendChild(n);
   });
   // his shirt stands on the current stop, and hops along the path to the new one after a game
   const av = mk('div', 'mav'); av.innerHTML = me ? shirtSVG(me.color, me.num) : '⚽'; w.appendChild(av);
-  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= 9 ? 0 : 50}px)`; };
+  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= 9 ? 0 : 54}px)`; };
   const from = jShown == null || jShown > j.step ? j.step : jShown; place(from);
   if (from < j.step) setTimeout(() => { av.classList.add('mv'); place(j.step); setTimeout(() => av.classList.remove('mv'), 1250); }, 500);
   jShown = j.step;
