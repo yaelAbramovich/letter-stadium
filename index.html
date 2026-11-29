@@ -245,6 +245,14 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 @keyframes cglow{50%{box-shadow:0 0 0 3px var(--gold),0 0 28px 8px rgba(255,214,10,.95)}}
 .gl{display:block;font-weight:900;font-size:14px;margin:8px 0 2px}.gsel{width:100%;padding:10px;border-radius:12px;border:0;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
 .grow{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:12px;padding:6px 10px;margin:4px 0}.grow b{flex:1;min-width:0}.grow small{opacity:.8}.grow.on{background:rgba(46,230,107,.25)}
+.gestat{background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;font-weight:900;margin:8px 0;flex-shrink:0}.gestat small{font-weight:500;opacity:.85}
+.gecols{display:grid;grid-template-columns:1fr 1fr;gap:8px;direction:rtl;margin:0 0 8px;flex-shrink:0}
+.gecol{background:#fff;color:var(--ink);border-radius:16px;padding:8px;border:3px solid transparent;min-width:0}.gecol.sel{background:#e3f8ea;border-color:#1aa84c}
+.gecol h3{display:flex;justify-content:space-between;margin:0 2px 6px;font-size:14px}
+.gelist{height:46vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}
+.gei{display:flex;align-items:center;gap:6px;background:#f1f4f2;border-radius:12px;padding:8px 10px;cursor:pointer;flex-shrink:0;-webkit-user-select:none;user-select:none}.gecol.sel .gei{background:#fff}
+.gei .t{flex:1;min-width:0;text-align:right}.gei b{display:block;font-family:'Fredoka',sans-serif;font-size:16px;direction:ltr;text-align:right;overflow-wrap:anywhere}.gei small{display:block;font-size:12px;opacity:.7;line-height:1.25}
+.gei .pl{background:none;border:0;color:#1aa84c;font-size:18px;padding:4px 2px;cursor:pointer}
 .gtable{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;touch-action:pan-y;-webkit-user-select:none;user-select:none;margin-bottom:8px}.gtable.gl5{grid-template-columns:repeat(5,1fr)}
 .gc{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:6px 4px;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;border:3px solid transparent}
 .gc.sel{background:#bff5cf;border-color:#1aa84c}.gc.fo{box-shadow:0 0 0 3px #ffd60a}
@@ -534,8 +542,17 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
     <button class="btn small ghost" id="geNone" style="margin:0">ניקוי</button>
     <b id="geCount" style="margin-right:auto"></b>
   </div>
+  <div id="geW" hidden>
+    <label class="gl" for="geFilter">אילו מילים להציג ברשימה משמאל?</label><select id="geFilter" class="gsel"></select>
+    <div class="gestat" id="geStat"></div>
+    <div class="row" style="margin:0 0 8px"><button class="btn small ghost" id="geAddAll" style="margin:0;flex:1;font-size:15px">הוספת הכל מהרשימה</button><button class="btn small ghost" id="geClear" style="margin:0;flex:1;font-size:15px">ניקוי הבחירה</button></div>
+    <div class="gecols">
+      <div class="gecol sel"><h3><span>נבחרו ✓</span><b id="geSelN"></b></h3><div class="gelist" id="geSelList"></div></div>
+      <div class="gecol"><h3><span>לא נבחרו</span><b id="geOutN"></b></h3><div class="gelist" id="geOutList"></div></div>
+    </div>
+  </div>
   <div class="gtable" id="geTable"></div>
-  <button class="btn green" id="geSave">שמירת הקבוצה</button>
+  <div class="row" style="margin-top:4px"><button class="btn green" id="geSave" style="flex:1;margin:0;padding:12px 8px;font-size:17px">💾 שמירת הקבוצה</button><button class="btn ghost" id="geCancel" style="flex:1;margin:0;padding:12px 8px;font-size:17px">ביטול</button></div>
   <button class="btn small danger" id="geDel">מחיקת הקבוצה</button>
 </section>
 
@@ -2177,8 +2194,39 @@ function openGroupEd(kind, id, focusOnly){
   $('geTitle').textContent = focusOnly ? (kind === 'letters' ? '⭐ פוקוס אותיות' : '⭐ פוקוס מילים') : g ? 'עריכת קבוצה' : kind === 'letters' ? 'קבוצת אותיות חדשה' : 'קבוצת מילים חדשה';
   $('geName').value = g ? g.name : ''; $('geName').hidden = !!focusOnly; $('geTools').hidden = $('geSave').hidden = !!focusOnly; $('geDel').hidden = !g || !!focusOnly;
   $('geHint').textContent = focusOnly ? 'לחצו על ⭐ או על התא כדי להפעיל או לבטל פוקוס. הפוקוס נשמר מיד.' : 'לחצו על תא כדי לבחור אותו. אפשר גם לגרור את האצבע משמאל לימין כדי לבחור כמה תאים ברצף. ⭐ = פוקוס.';
-  drawGroupTable(); show('groupEd');
+  const wm = geWordsMode(); $('geW').hidden = !wm; $('geTable').hidden = wm; if (wm) { $('geHint').textContent = ''; $('geTools').hidden = true; geFilterOpts(); drawGeWords(); } else drawGroupTable();
+  show('groupEd');
 }
+// words: two lists (chosen / not chosen) - tap a word to move it across, the left list can be filtered
+const geWordsMode = () => GE.kind === 'words' && !GE.focusOnly, GE_MIN = 4;
+function geFilterOpts(){
+  const f = $('geFilter'), cats = [...new Set(state.words.map(w => w.cat).filter(Boolean))];
+  f.textContent = ''; f.appendChild(new Option('הכל', 'all'));
+  cats.forEach(c => f.appendChild(new Option('קטגוריה: ' + c, 'c:' + c)));
+  state.groups.filter(g => g.kind === 'words' && g.id !== GE.id).forEach(g => f.appendChild(new Option('מתוך הקבוצה: ' + g.name, 'g:' + g.id)));
+}
+function drawGeWords(){
+  const all = geItems('words'), f = $('geFilter').value, grp = f[0] === 'g' ? grpOf(f.slice(2)) : null;
+  const inF = (w) => f === 'all' || (f[0] === 'c' && (w.cat || '') === f.slice(2)) || (grp && grp.items.includes(wkey(w)));
+  const sel = all.filter(it => GE.sel.has(it.key)), out = all.filter(it => !GE.sel.has(it.key) && inF(it.w));
+  const fill = (box, list, chosen) => {
+    const top = box.scrollTop; box.textContent = '';
+    list.forEach(it => {
+      const d = mk('div', 'gei'), t = mk('div', 't'); t.append(mk('b', '', it.w.word)); if (it.w.he) t.append(mk('small', '', it.w.he)); d.appendChild(t);
+      if (!chosen) { const pl = mk('button', 'pl', '▶'); pl.setAttribute('aria-label', 'השמעה'); pl.onclick = (e) => { e.stopPropagation(); ensureAudio(); speak(it.w.word); }; d.appendChild(pl); }
+      d.onclick = () => { if (chosen) GE.sel.delete(it.key); else GE.sel.add(it.key); drawGeWords(); };
+      box.appendChild(d);
+    });
+    box.scrollTop = top;
+  };
+  fill($('geSelList'), sel, true); fill($('geOutList'), out, false); $('geSelN').textContent = sel.length; $('geOutN').textContent = out.length;
+  const n = GE.sel.size; $('geStat').innerHTML = ''; $('geStat').append(`${n >= GE_MIN ? '✓ ' : ''}נבחרו ${n} מילים. `, mk('small', '', `(מינימום ${GE_MIN}; אפשר לבחור כמה שרוצים)`));
+  GE.out = out;
+}
+$('geFilter').onchange = () => drawGeWords();
+$('geAddAll').onclick = () => { (GE.out || []).forEach(it => GE.sel.add(it.key)); drawGeWords(); };
+$('geClear').onclick = () => { GE.sel.clear(); drawGeWords(); };
+$('geCancel').onclick = () => { renderParents(); show('parents'); };
 function drawGroupTable(){
   const t = $('geTable'); t.textContent = ''; t.className = 'gtable' + (GE.kind === 'letters' ? ' gl5' : '');
   geItems(GE.kind).forEach(it => {
@@ -2219,6 +2267,7 @@ $('geBack').onclick = () => { save(); renderParents(); show('parents'); };
 $('geSave').onclick = () => {
   const name = $('geName').value.trim().slice(0, 24);
   if (!name) { toast('צריך לתת שם לקבוצה'); return; }
+  if (GE.kind === 'words' && GE.sel.size < GE_MIN) { toast(`בחרו לפחות ${GE_MIN} מילים`); return; }
   if (!GE.sel.size) { toast('בחרו לפחות פריט אחד'); return; }
   const items = [...GE.sel]; let g = GE.id ? grpOf(GE.id) : null;
   if (g) { g.name = name; g.items = items; } else { g = { id: 'g' + Date.now().toString(36), kind: GE.kind, name, items }; state.groups.push(g); }
