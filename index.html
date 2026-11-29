@@ -264,11 +264,25 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .mn .mlab{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:#fff;color:var(--ink);border-radius:12px;padding:2px 10px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.3);direction:rtl;pointer-events:none}
 .mn.done .mlab{font-size:11px;padding:1px 8px;opacity:.9}
 .mn .mnum{position:absolute;top:-6px;left:-6px;min-width:24px;height:24px;border-radius:12px;background:#ffd60a;color:var(--ink);font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;text-shadow:none}
-.mgift{position:absolute;transform:translate(-50%,-50%);font-size:40px;line-height:1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4));animation:megaBob 1.6s ease-in-out infinite;pointer-events:none}
+.mgift{position:absolute;transform:translate(-50%,-50%);font-size:40px;line-height:1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4));animation:giftBob 1.6s ease-in-out infinite;pointer-events:none}
 .mgift.got{animation:none;font-size:30px}.mgift.big{font-size:64px}
 .mav{position:absolute;width:54px;transform:translate(-50%,-100%);z-index:4;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
 .mav svg{width:100%;height:auto;display:block;animation:avBounce .9s ease-in-out infinite}.mav.mv svg{animation:avHop .3s ease-in-out infinite}
 @keyframes avBounce{50%{transform:translateY(-6px)}}@keyframes avHop{50%{transform:translateY(-18px) rotate(6deg)}}
+.kp{position:absolute;width:46px;transform:translate(-50%,-50%);z-index:3;pointer-events:none;transition:transform .38s ease-out}
+.kp svg{width:100%;display:block;animation:kpSway 1.7s ease-in-out infinite alternate;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.kp.dl{transform:translate(-50%,-50%) translateX(-46px) rotate(-70deg)}.kp.dr{transform:translate(-50%,-50%) translateX(46px) rotate(70deg)}
+@keyframes kpSway{from{transform:translateX(-22px)}to{transform:translateX(22px)}}
+.jball{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;border:0;background:none;padding:0;font-size:30px;line-height:1;z-index:5;cursor:pointer;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45))}
+.jball.ready{animation:ballBob 1s ease-in-out infinite;font-size:36px}
+.jball.fly{transition:left .7s cubic-bezier(.2,.7,.3,1),top .7s ease-in,transform .7s linear;transform:translate(-50%,-50%) scale(.6) rotate(720deg)}
+.jnet{position:absolute;z-index:2;pointer-events:none;border-radius:4px}
+.jmapw.scored .jnet{animation:netFlash .5s ease-in-out 4}
+@keyframes netFlash{50%{background:rgba(255,255,255,.65);box-shadow:0 0 22px 8px rgba(255,255,255,.8)}}
+.jgoal{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%) rotate(-6deg);z-index:8;font-family:'Fredoka',sans-serif;font-weight:700;font-size:48px;white-space:nowrap;color:#ffd60a;-webkit-text-stroke:2px #b07a00;text-shadow:0 5px 0 #7a5200,0 0 16px rgba(0,0,0,.5);animation:goalPop .6s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none;direction:rtl}
+@keyframes goalPop{from{transform:translate(-50%,-50%) scale(0) rotate(-6deg)}to{transform:translate(-50%,-50%) scale(1) rotate(-6deg)}}
+.mav.kick svg{animation:avKick .4s ease-out 1}
+@keyframes avKick{40%{transform:translateY(-16px) rotate(-8deg)}}
 .jgo{position:sticky;bottom:10px;z-index:6;margin:8px 0 0}
 .cabinet{background:rgba(0,0,0,.25);border-radius:16px;padding:8px 12px;margin:0 0 8px;text-align:center;flex-shrink:0}
 .cabinet b{display:block;font-size:15px;margin-bottom:4px}.cabinet .shelf{font-size:30px;letter-spacing:4px;min-height:38px;border-bottom:5px solid #8d5a3b}
@@ -299,6 +313,7 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .mega>*{position:relative}
 @keyframes megaSpin{to{transform:rotate(360deg)}}
 @keyframes megaBoing{50%{transform:scale(1.22) rotate(-8deg)}}
+@keyframes ballBob{50%{transform:translate(-50%,calc(-50% - 9px))}}@keyframes giftBob{50%{transform:translate(-50%,calc(-50% - 9px))}}
 @keyframes megaBob{50%{transform:translateY(-12px)}}
 .mega .trophy{font-size:110px;line-height:1.1;animation:megaBoing 1s ease-in-out infinite}
 .mega h1{font-size:32px;margin:6px 0;text-shadow:0 3px 0 rgba(0,0,0,.35)}
@@ -1246,49 +1261,42 @@ function startJourneyStop(){
   ensureAudio(); const j = ensureJourney(), g = jSteps(j)[j.step]; if (!g) return;
   if (g === 'flash') { lastMode = 'flash'; startFlashSet('all'); } else startGame(g);
 }
-// ---- the map: a winding path on a soccer pitch, drawn in code (viewBox 360 x 1400, start at the bottom, goal at the top) ----
-const MW = 360, MH = 1400, JPTS = [[180, 1285], [270, 1150], [92, 1010], [264, 870], [90, 730], [268, 590], [96, 450], [262, 315], [168, 195]], JGOAL = [180, 105];
+// ---- the map: a route drawn on a soccer pitch (viewBox 360 x 1400): kick-off at the bottom, the goal with a goalkeeper at the top ----
+const MW = 360, MH = 1400, JPTS = [[180, 1285], [270, 1166], [92, 1046], [264, 927], [90, 808], [268, 688], [96, 569], [262, 450], [92, 330]], JGOAL = [180, 298], JBALL = [180, 222], JKEEP = [180, 112];
 const jPos = (i) => i >= 9 ? JGOAL : JPTS[i];
-function mapPathPts(){ // the path as smooth curves (Catmull-Rom) + sampled points for keeping decorations off it
-  const P = [[180, 1400], ...JPTS, JGOAL], pt = (i) => P[Math.max(0, Math.min(P.length - 1, i))]; let d = `M${P[0][0]} ${P[0][1]}`; const samples = [];
+function mapPathPts(){ // the route as smooth curves (Catmull-Rom)
+  const P = [[180, 1400], ...JPTS, JGOAL], pt = (i) => P[Math.max(0, Math.min(P.length - 1, i))]; let d = `M${P[0][0]} ${P[0][1]}`;
   for (let i = 0; i < P.length - 1; i++) {
     const p0 = pt(i - 1), p1 = pt(i), p2 = pt(i + 1), p3 = pt(i + 2), c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
     d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
-    for (let t = 0; t <= 1; t += .05) { const u = 1 - t; samples.push([u * u * u * p1[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p2[0], u * u * u * p1[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p2[1]]); }
   }
-  return { d, samples };
+  return d;
 }
 let mapSVGCache = '';
 function mapSVG(){
   if (mapSVGCache) return mapSVGCache;
-  const { d, samples } = mapPathPts(); let seed = 11; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-  let o = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd36f"/><stop offset="1" stop-color="#4cb85c"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#mg)"/>`;
-  for (let y = 0; y < MH; y += 70) if ((y / 70) % 2) o += `<rect y="${y}" width="${MW}" height="70" fill="#000" opacity=".06"/>`; // mowed stripes
-  o += `<g fill="none" stroke="#fff" stroke-width="3" opacity=".3"><circle cx="180" cy="700" r="78"/><line x1="0" y1="700" x2="${MW}" y2="700"/><circle cx="180" cy="700" r="4" fill="#fff"/><rect x="60" y="1250" width="240" height="160"/><rect x="110" y="1330" width="140" height="80"/><path d="M110 1250 A70 70 0 0 0 250 1250"/></g>`;
-  o += `<ellipse cx="38" cy="330" rx="58" ry="40" fill="#5fc8f0"/><ellipse cx="38" cy="330" rx="48" ry="30" fill="#8fdcf8" opacity=".6"/><ellipse cx="342" cy="980" rx="52" ry="36" fill="#5fc8f0"/><ellipse cx="342" cy="980" rx="42" ry="26" fill="#8fdcf8" opacity=".6"/>`;
-  o += `<path d="${d}" fill="none" stroke="#b98a4e" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f0d79a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".7"/>`;
-  // goal + stands at the top
-  o += `<rect x="40" y="0" width="280" height="46" rx="8" fill="#37474f"/>` + Array.from({ length: 28 }, (_, i) => `<circle cx="${52 + i * 9.6}" cy="${10 + (i % 3) * 11}" r="3.5" fill="${['#ff5252', '#ffd60a', '#fff', '#4aa3ff'][i % 4]}"/>`).join('');
-  o += `<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M128 100 V54 H232 V100"/></g><g stroke="#fff" stroke-width="1.5" opacity=".6">` + Array.from({ length: 9 }, (_, i) => `<line x1="${138 + i * 10.5}" y1="54" x2="${138 + i * 10.5}" y2="100"/>`).join('') + `<line x1="128" y1="68" x2="232" y2="68"/><line x1="128" y1="84" x2="232" y2="84"/></g>`;
-  // scenery: trees, bushes, stones, flowers, balls, cones, corner flags (kept away from the path)
-  const items = [];
-  for (let n = 0, tries = 0; n < 44 && tries < 900; tries++) {
-    const x = 14 + rnd() * (MW - 28), y = 130 + rnd() * (MH - 200), r = rnd();
-    if (samples.some(([sx, sy]) => Math.hypot(sx - x, sy - y) < 50)) continue; if (items.some(it => Math.hypot(it.x - x, it.y - y) < 42)) continue;
-    if (y > 640 && y < 760 && Math.abs(x - 180) < 90) continue; // keep the centre circle clear
-    items.push({ x, y, t: r < .42 ? 'tree' : r < .62 ? 'bush' : r < .74 ? 'rock' : r < .88 ? 'flower' : r < .94 ? 'ball' : 'cone' }); n++;
-  }
-  items.sort((a, b) => a.y - b.y).forEach(({ x, y, t }) => {
-    if (t === 'tree') o += `<ellipse cx="${x}" cy="${y + 20}" rx="16" ry="5" fill="#000" opacity=".15"/><rect x="${x - 3}" y="${y}" width="6" height="22" rx="2" fill="#8d5a3b"/><circle cx="${x}" cy="${y - 8}" r="19" fill="#2f9e44"/><circle cx="${x - 7}" cy="${y - 14}" r="11" fill="#51cf66"/><circle cx="${x + 9}" cy="${y - 4}" r="10" fill="#2b8a3e"/>`;
-    else if (t === 'bush') o += `<ellipse cx="${x}" cy="${y}" rx="17" ry="11" fill="#2b8a3e"/><ellipse cx="${x - 5}" cy="${y - 3}" rx="10" ry="7" fill="#51cf66"/>`;
-    else if (t === 'rock') o += `<polygon points="${x - 14},${y + 8} ${x - 8},${y - 8} ${x + 6},${y - 10} ${x + 15},${y + 8}" fill="#adb5bd"/><polygon points="${x - 8},${y - 8} ${x + 6},${y - 10} ${x + 2},${y}" fill="#dee2e6"/>`;
-    else if (t === 'flower') o += `<circle cx="${x - 5}" cy="${y}" r="3.5" fill="#fff"/><circle cx="${x + 4}" cy="${y - 3}" r="3.5" fill="#fff"/><circle cx="${x}" cy="${y + 4}" r="3.5" fill="#fff"/><circle cx="${x}" cy="${y}" r="2.5" fill="#ffd60a"/>`;
-    else if (t === 'ball') o += `<text x="${x}" y="${y + 8}" font-size="22" text-anchor="middle">⚽</text>`;
-    else o += `<polygon points="${x},${y - 14} ${x - 8},${y + 8} ${x + 8},${y + 8}" fill="#ff922b"/><rect x="${x - 9}" y="${y + 8}" width="18" height="3" rx="1.5" fill="#e8590c"/><rect x="${x - 4}" y="${y - 2}" width="8" height="3" fill="#fff"/>`;
-  });
-  o += `<g><rect x="14" y="1360" width="3" height="30" fill="#fff"/><polygon points="17,1360 34,1367 17,1374" fill="#ff4d4d"/><rect x="343" y="1360" width="3" height="30" fill="#fff"/><polygon points="343,1360 326,1367 343,1374" fill="#ff4d4d"/></g>`;
+  const d = mapPathPts();
+  let o = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46b95a"/><stop offset="1" stop-color="#379e4c"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#mg)"/>`;
+  for (let y = 80; y < MH; y += 80) if (((y - 80) / 80) % 2) o += `<rect y="${y}" width="${MW}" height="80" fill="#000" opacity=".07"/>`; // mowed stripes
+  // behind the goal: the stand with the fans, and the dark ground
+  o += `<rect width="${MW}" height="80" fill="#1e5a30"/><rect width="${MW}" height="24" fill="#37474f"/>` + Array.from({ length: 34 }, (_, i) => `<circle cx="${8 + i * 10.4}" cy="${6 + (i % 2) * 11}" r="3.8" fill="${['#ff5252', '#ffd60a', '#fff', '#4aa3ff'][i % 4]}"/>`).join('');
+  // pitch lines
+  o += `<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"><rect x="8" y="80" width="344" height="1312"/><line x1="8" y1="736" x2="352" y2="736"/><circle cx="180" cy="736" r="70"/>`
+    + `<rect x="60" y="80" width="240" height="190"/><rect x="125" y="80" width="110" height="60"/><path d="M137 270 A70 70 0 0 0 223 270"/>`
+    + `<rect x="60" y="1202" width="240" height="190"/><rect x="125" y="1332" width="110" height="60"/><path d="M137 1202 A70 70 0 0 1 223 1202"/>`
+    + `<path d="M8 94 A14 14 0 0 0 22 80"/><path d="M338 80 A14 14 0 0 0 352 94"/><path d="M22 1392 A14 14 0 0 0 8 1378"/><path d="M352 1378 A14 14 0 0 0 338 1392"/></g>`
+    + `<circle cx="180" cy="736" r="5" fill="#fff" opacity=".9"/><circle cx="180" cy="${JBALL[1] - 8}" r="4.5" fill="#fff" opacity=".9"/>`;
+  // the goal with its net
+  o += `<rect x="120" y="24" width="120" height="56" fill="#fff" opacity=".14"/><g stroke="#fff" stroke-width="1.4" opacity=".6">` + Array.from({ length: 11 }, (_, i) => `<line x1="${130 + i * 10}" y1="24" x2="${130 + i * 10}" y2="80"/>`).join('') + Array.from({ length: 4 }, (_, i) => `<line x1="120" y1="${38 + i * 14}" x2="240" y2="${38 + i * 14}"/>`).join('') + `</g>`
+    + `<path d="M120 80 V24 H240 V80" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // the route: a wide faint band with a dashed line, like a play drawn on a tactics board
+  o += `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="14 13" stroke-linecap="round" opacity=".92"/>`;
+  // corner flags, and a few cones along the sidelines
+  [[8, 80, 1], [352, 80, -1], [8, 1392, 1], [352, 1392, -1]].forEach(([x, y, s]) => { const t = y < 700 ? y : y - 34; o += `<rect x="${x - 1.5}" y="${t}" width="3" height="34" fill="#fff"/><polygon points="${x + 1.5 * s},${t} ${x + 20 * s},${t + 7} ${x + 1.5 * s},${t + 14}" fill="#ff4d4d"/>`; });
+  [[28, 600], [332, 880], [30, 1130], [330, 380]].forEach(([x, y]) => { o += `<polygon points="${x},${y - 14} ${x - 8},${y + 8} ${x + 8},${y + 8}" fill="#ff922b"/><rect x="${x - 9}" y="${y + 8}" width="18" height="3" rx="1.5" fill="#e8590c"/><rect x="${x - 4}" y="${y - 2}" width="8" height="3" fill="#fff"/>`; });
   mapSVGCache = o; return o;
 }
+const keeperSVG = () => '<svg viewBox="0 0 48 64"><line x1="13" y1="22" x2="4" y2="9" stroke="#ff9800" stroke-width="6" stroke-linecap="round"/><line x1="35" y1="22" x2="44" y2="9" stroke="#ff9800" stroke-width="6" stroke-linecap="round"/><circle cx="4" cy="8" r="5.5" fill="#76ff03" stroke="#2e7d32" stroke-width="1.5"/><circle cx="44" cy="8" r="5.5" fill="#76ff03" stroke="#2e7d32" stroke-width="1.5"/><rect x="12" y="17" width="24" height="23" rx="7" fill="#ff9800"/><circle cx="24" cy="10" r="8" fill="#ffcc99"/><path d="M16 8 Q24 -1 32 8 Q24 4 16 8Z" fill="#5d4037"/><rect x="13" y="38" width="22" height="10" rx="3" fill="#263238"/><rect x="14" y="47" width="8" height="12" fill="#ffcc99"/><rect x="26" y="47" width="8" height="12" fill="#ffcc99"/><rect x="12" y="58" width="11" height="5" rx="2" fill="#212121"/><rect x="25" y="58" width="11" height="5" rx="2" fill="#212121"/></svg>';
 let jShown = null, jScroll = true; // jShown: the stop the avatar was last shown at (so it can hop to the new one); jScroll: scroll the map to the current stop
 function renderJourney(){
   const box = $('journey'), j = ensureJourney(), steps = jSteps(j), me = curPlayer(); box.textContent = '';
@@ -1297,7 +1305,12 @@ function renderJourney(){
   const w = mk('div', 'jmapw'); w.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="none">${mapSVG()}</svg>`; box.appendChild(w);
   // gifts on the path where a card is given, and the big prize at the goal
   [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : ''), i < j.step ? '✅' : '🎁'); g.style.cssText = pct((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); w.appendChild(g); });
-  const big = mk('div', 'mgift big', pending ? '🎁' : '🏆'); big.style.cssText = pct(JGOAL[0], JGOAL[1] + 8); w.appendChild(big);
+  // the goalkeeper in the goal, and the ball on the penalty spot (tap it, or the button, to shoot once the whole route is done)
+  const net = mk('div', 'jnet'); net.style.cssText = `left:${(120 / MW * 100).toFixed(2)}%;top:${(24 / MH * 100).toFixed(2)}%;width:${(120 / MW * 100).toFixed(2)}%;height:${(56 / MH * 100).toFixed(2)}%`; w.appendChild(net);
+  const kp = mk('div', 'kp'); kp.innerHTML = keeperSVG(); kp.style.cssText = pct(JKEEP[0], JKEEP[1]); w.appendChild(kp);
+  const ball = document.createElement('button'); ball.className = 'jball' + (pending ? ' ready' : ''); ball.textContent = '⚽'; ball.style.cssText = pct(JBALL[0], JBALL[1]); ball.setAttribute('aria-label', 'בעטו לשער');
+  ball.onclick = () => pending ? scoreFinalGoal() : toast('קודם משלימים את כל המסלול ⚽'); w.appendChild(ball);
+  const big = kp;
   let curNode = null;
   steps.forEach((g, i) => {
     const gi = gameInfo(g), n = document.createElement('button'), st = i < j.step ? 'done' : i === j.step ? 'cur' : 'fut';
@@ -1310,19 +1323,32 @@ function renderJourney(){
   });
   // his shirt stands on the current stop, and hops along the path to the new one after a game
   const av = mk('div', 'mav'); av.innerHTML = me ? shirtSVG(me.color, me.num) : '⚽'; w.appendChild(av);
-  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= 9 ? 36 : 40}px)`; };
+  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= 9 ? 0 : 40}px)`; };
   const from = jShown == null || jShown > j.step ? j.step : jShown; place(from);
   if (from < j.step) setTimeout(() => { av.classList.add('mv'); place(j.step); setTimeout(() => av.classList.remove('mv'), 1250); }, 500);
   jShown = j.step;
-  const go = mk('button', 'btn green jgo', pending ? '🎁 פתחו את הפרס הגדול!' : `▶ ${gameInfo(curGame).icon} ${gameInfo(curGame).title}`);
-  go.onclick = () => pending ? startPrize() : startJourneyStop(); box.appendChild(go);
-  if (jScroll) { jScroll = false; setTimeout(() => { const t = curNode || big; if (t && $('home').classList.contains('on')) t.scrollIntoView({ block: 'center' }); }, 120); }
+  const go = mk('button', 'btn green jgo', pending ? '⚽ בעטו לשער!' : `▶ ${gameInfo(curGame).icon} ${gameInfo(curGame).title}`);
+  go.onclick = () => pending ? scoreFinalGoal() : startJourneyStop(); box.appendChild(go);
+  if (jScroll) { jScroll = false; setTimeout(() => { const t = curNode || av; if (t && $('home').classList.contains('on')) t.scrollIntoView({ block: 'center' }); }, 120); }
   // trophy cabinet
   const cab = $('cabinet'); cab.textContent = ''; const n = state.trophies.length;
   const shelf = mk('div', 'shelf'); if (n) state.trophies.slice(-12).forEach((t, i) => shelf.appendChild(mk('span', '', TROPHY_ICONS[Math.min(n - Math.min(n, 12) + i, TROPHY_ICONS.length - 1)]))); else shelf.appendChild(mk('i', '', '🏆🏆🏆'));
   cab.append(mk('b', '', n ? `🏆 ארון הגביעים (${n})` : '🏆 ארון הגביעים – עוד ריק, סיימו מסלול!'), shelf);
 }
 $('resNext').onclick = () => startJourneyStop();
+// the final shot: the ball flies into the corner, the keeper dives the wrong way, GOAL! -> then the big prize
+let shooting = false;
+function scoreFinalGoal(){
+  if (shooting) return; shooting = true; ensureAudio();
+  const w = document.querySelector('.jmapw'), ball = w.querySelector('.jball'), kp = w.querySelector('.kp'), av = w.querySelector('.mav'), go = document.querySelector('.jgo');
+  go.disabled = true; ball.classList.remove('ready'); av.classList.add('kick'); tone([260, 180], .08);
+  const right = Math.random() < .5, tx = right ? 214 : 146;
+  setTimeout(() => { ball.classList.add('fly'); ball.style.left = (tx / MW * 100).toFixed(2) + '%'; ball.style.top = (50 / MH * 100).toFixed(2) + '%'; kp.classList.add(right ? 'dl' : 'dr'); }, 250);
+  setTimeout(() => { w.classList.add('scored'); w.appendChild(mk('div', 'jgoal', 'גוווול! ⚽')); sGoal(); confetti(); tone([523, 659, 784, 1046, 1318], .12); }, 1000);
+  setTimeout(() => { confetti(); sGoal(); }, 1900);
+  setTimeout(() => { shooting = false; startPrize(); }, 3100);
+}
+
 
 // ---- the big prize: card pack -> stadium celebration -> medal -> trophy ----
 let PZ = null, pzIv = 0;
