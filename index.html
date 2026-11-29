@@ -242,6 +242,13 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .cnext svg{filter:grayscale(.5) brightness(.85)}
 .cdis em{position:absolute;top:-8px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:900;font-style:normal;background:var(--gold);color:var(--ink);border-radius:8px;padding:1px 8px}
 @keyframes cglow{50%{box-shadow:0 0 0 3px var(--gold),0 0 28px 8px rgba(255,214,10,.95)}}
+.gl{display:block;font-weight:900;font-size:14px;margin:8px 0 2px}.gsel{width:100%;padding:10px;border-radius:12px;border:0;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.grow{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:12px;padding:6px 10px;margin:4px 0}.grow b{flex:1;min-width:0}.grow small{opacity:.8}.grow.on{background:rgba(46,230,107,.25)}
+.gtable{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr;touch-action:pan-y;-webkit-user-select:none;user-select:none;margin-bottom:8px}.gtable.gl5{grid-template-columns:repeat(5,1fr)}
+.gc{position:relative;background:#fff;color:var(--ink);border-radius:14px;padding:6px 4px;text-align:center;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:15px;border:3px solid transparent}
+.gc.sel{background:#bff5cf;border-color:#1aa84c}.gc.fo{box-shadow:0 0 0 3px #ffd60a}
+.gc img{height:30px;width:30px;object-fit:contain}.gc .pe{font-size:26px;line-height:1.1}.gc.lt{font-size:24px;min-height:54px}
+.gc .gs{position:absolute;top:0;right:2px;font-size:20px;line-height:1;padding:2px 3px;color:#c2c9c4}.gc.fo .gs{color:#f5a800}
 .ctabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;flex-shrink:0}
 .ctabs button{flex:0 0 auto;border:0;border-radius:14px;padding:8px 12px;font-weight:900;font-size:14px;background:rgba(255,255,255,.85);color:var(--ink);white-space:nowrap}
 .ctabs button.on{background:var(--gold);box-shadow:0 3px 0 #b39500}
@@ -451,16 +458,37 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
   <div class="cardgrid" id="cardGrid"></div>
 </section>
 
+<!-- GROUP EDITOR -->
+<section id="groupEd" class="screen">
+  <div class="top"><h1 style="margin:0;font-size:24px" id="geTitle">קבוצה חדשה</h1><button class="btn ghost" id="geBack">חזרה</button></div>
+  <input type="text" id="geName" maxlength="24" placeholder="שם הקבוצה (למשל: השבוע – G g)" autocomplete="off" style="direction:rtl;text-align:center;margin-bottom:6px;flex:0 0 auto">
+  <p class="sub" id="geHint" style="margin:0 0 6px;font-size:13px"></p>
+  <div class="row" id="geTools" style="align-items:center;flex-wrap:wrap;margin-bottom:6px">
+    <button class="btn small ghost" id="geAll" style="margin:0">בחירת הכל</button>
+    <button class="btn small ghost" id="geNone" style="margin:0">ניקוי</button>
+    <b id="geCount" style="margin-right:auto"></b>
+  </div>
+  <div class="gtable" id="geTable"></div>
+  <button class="btn green" id="geSave">שמירת הקבוצה</button>
+  <button class="btn small danger" id="geDel">מחיקת הקבוצה</button>
+</section>
+
 <!-- PARENTS -->
 <section id="parents" class="screen">
   <div class="top"><h1 style="margin:0">אזור הורים</h1><button class="btn ghost" id="pBack">חזרה</button></div>
 
-  <div class="panel">
-    <h2>אותיות פעילות</h2>
-    <div class="letters" id="letterPick"></div>
-    <div class="row" style="margin-top:8px">
-      <button class="btn small ghost" id="lAll">הכל</button>
-      <button class="btn small ghost" id="lNone">נקה</button>
+  <div class="panel" id="pGroups">
+    <h2>📚 קבוצות ופוקוס</h2>
+    <p style="margin:0 0 8px;font-size:13px;opacity:.85">בחרו על אילו מילים ואותיות המשחקים ישחקו. אפשר ליצור כמה קבוצות ולהחליף ביניהן לפי ההתקדמות. ⭐ פוקוס גורם למילה או לאות להופיע הרבה יותר.</p>
+    <label class="gl">מילים שהמשחקים משחקים:</label><select id="agWords" class="gsel"></select>
+    <label class="gl">אותיות שהמשחקים משחקים:</label><select id="agLetters" class="gsel"></select>
+    <div id="agWarn" style="font-size:13px;margin:6px 0;color:#ffd60a"></div>
+    <div id="grpList"></div>
+    <div class="row" style="margin-top:8px;flex-wrap:wrap">
+      <button class="btn small" id="gNewW">➕ קבוצת מילים</button>
+      <button class="btn small" id="gNewL">➕ קבוצת אותיות</button>
+      <button class="btn small ghost" id="gFocusW">⭐ פוקוס מילים</button>
+      <button class="btn small ghost" id="gFocusL">⭐ פוקוס אותיות</button>
     </div>
   </div>
 
@@ -727,7 +755,7 @@ const artOf = (w) => (w && (w.img || ART[String(w.word || '').toLowerCase()])) |
 
 /* ---------- storage ---------- */
 function emptyRecords(){ return { goals: 0, bestScore: 0, bestStreak: 0, matches: 0, times: {}, scores: {}, by: {} }; }
-function defaults(){ return { ver: 0, letters: ['A', 'B', 'N'], words: DEFAULT_WORDS.map(w => ({...w})), records: emptyRecords(), cards: [], players: [], me: '', letterInfo: {}, wstats: {}, rounds: 10, pbs: {}, guesses: {}, quest: null, qlog: [] }; }
+function defaults(){ return { ver: 0, letters: ['A', 'B', 'N'], words: DEFAULT_WORDS.map(w => ({...w})), records: emptyRecords(), cards: [], players: [], me: '', letterInfo: {}, wstats: {}, rounds: 10, pbs: {}, guesses: {}, quest: null, qlog: [], groups: [], activeGroup: { words: '', letters: '' }, focus: { words: {}, letters: {} } }; }
 let state = defaults();
 function load(){
   try { const raw = localStorage.getItem(KEY); if (raw) { const v = sanitize(JSON.parse(raw)); if (v) state = v; } } catch (_) {}
@@ -755,7 +783,18 @@ function migrate(st){
     st.words.forEach(w => { if (!w.he && HEB_OLD[w.word.toLowerCase()]) w.he = HEB_OLD[w.word.toLowerCase()]; });
     st.ver = 3;
   }
+  if (st.ver < 4) { // his selected letters become the first letter group
+    st.groups = st.groups || []; st.activeGroup = st.activeGroup || { words: '', letters: '' }; st.focus = st.focus || { words: {}, letters: {} };
+    if (st.letters.length && !st.groups.some(g => g.kind === 'letters')) { st.groups.push({ id: 'l0', kind: 'letters', name: 'האותיות שלי', items: st.letters.slice() }); st.activeGroup.letters = 'l0'; }
+    st.ver = 4;
+  }
+  applyActiveLetters(st);
   return st;
+}
+// state.letters is always the letters of the active letter group (or all of A-Z when no group is active)
+function applyActiveLetters(st){
+  const g = st.groups.find(g => g.id === st.activeGroup.letters && g.kind === 'letters');
+  st.letters = g && g.items.length ? g.items.filter(l => ALPHA.includes(l)) : ALPHA.slice();
 }
 const curPlayer = () => state.players.find(p => p.id === state.me) || state.players[0] || null;
 const who = () => { const p = curPlayer(); return p ? p.name : ''; };
@@ -811,7 +850,18 @@ function sanitize(d){
       pr: isObj(d.quest.pr) ? { n: num(d.quest.pr.n), L: num(d.quest.pr.L), V: num(d.quest.pr.V) } : null,
       bo: isObj(d.quest.bo) && ['perfect', 'newwords'].includes(d.quest.bo.type) ? { type: d.quest.bo.type, n: num(d.quest.bo.n) } : null };
   const qlog = (Array.isArray(d.qlog) ? d.qlog : []).filter(isObj).slice(-20).map(e => ({ t: num(e.t), g: String(e.g || '').slice(0, 12), m: String(e.m || '').slice(0, 90), r: String(e.r || '').slice(0, 160) }));
-  return { ver: num(d.ver), letters, words, cards, players, me, letterInfo, wstats, rounds, pbs, guesses, quest, qlog,
+  // word / letter groups, the active ones and the focus stars (parents area)
+  const groups = (Array.isArray(d.groups) ? d.groups : []).filter(g => isObj(g) && /^[a-z0-9]{1,16}$/.test(g.id) && (g.kind === 'words' || g.kind === 'letters') && Array.isArray(g.items)).slice(0, 30).map(g => ({
+    id: g.id, kind: g.kind, name: String(g.name || '').trim().slice(0, 24) || 'קבוצה',
+    items: [...new Set(g.items.filter(x => typeof x === 'string' && (g.kind === 'letters' ? /^[A-Z]$/.test(x) : /^[a-z][a-z '\-]{0,19}$/.test(x))))].slice(0, 400) }));
+  const ag = isObj(d.activeGroup) ? d.activeGroup : {};
+  const activeGroup = { words: groups.some(g => g.id === ag.words && g.kind === 'words') ? ag.words : '', letters: groups.some(g => g.id === ag.letters && g.kind === 'letters') ? ag.letters : '' };
+  const focus = { words: {}, letters: {} };
+  if (isObj(d.focus)) {
+    if (isObj(d.focus.words)) for (const k of Object.keys(d.focus.words).slice(0, 400)) if (/^[a-z][a-z '\-]{0,19}$/.test(k) && d.focus.words[k]) focus.words[k] = true;
+    if (isObj(d.focus.letters)) for (const k of Object.keys(d.focus.letters).slice(0, 26)) if (/^[A-Z]$/.test(k) && d.focus.letters[k]) focus.letters[k] = true;
+  }
+  return { ver: num(d.ver), letters, words, cards, players, me, letterInfo, wstats, rounds, pbs, guesses, quest, qlog, groups, activeGroup, focus,
     records: { goals: num(r.goals), bestScore: num(r.bestScore), bestStreak: num(r.bestStreak), matches: num(r.matches), times, scores, by } };
 }
 
@@ -1176,9 +1226,23 @@ function padTo(a, n){
 }
 // Spaced coverage: words she has seen least come first, words she missed come back sooner, a little randomness keeps it fresh.
 const wkey = (w) => w.word.toLowerCase();
+// Words the games use: the active word group (or all words). gwTop tops it up from all words when the group is too small for a game.
+function gw(){
+  const g = state.groups.find(g => g.id === state.activeGroup.words && g.kind === 'words'); if (!g) return state.words;
+  const set = new Set(g.items), out = state.words.filter(w => set.has(wkey(w))); return out.length ? out : state.words;
+}
+function gwTop(min, ok = () => true){
+  const out = gw().filter(ok); if (out.length >= min) return out;
+  const have = new Set(out.map(wkey));
+  for (const w of shuffle(state.words)) { if (out.length >= min) break; if (!have.has(wkey(w)) && ok(w)) out.push(w); }
+  return out;
+}
+// Focus: a starred word always comes first; a starred letter shows up 3 times as often.
+const isFocusW = (w) => !!state.focus.words[wkey(w)], isFocusL = (l) => !!state.focus.letters[String(l).toUpperCase()];
+const weightedLetters = (arr) => arr.flatMap(l => isFocusL(l) ? [l, l, l] : [l]);
 function smartOrder(pool){
   const st = state.wstats;
-  return pool.map(w => { const x = st[wkey(w)] || { n: 0, m: 0 }; return { w, k: x.n - 2 * Math.min(x.m, 3) + Math.random() * 1.5 }; })
+  return pool.map(w => { const x = st[wkey(w)] || { n: 0, m: 0 }; return { w, k: x.n - 2 * Math.min(x.m, 3) + Math.random() * 1.5 - (isFocusW(w) ? 100 : 0) }; })
     .sort((a, b) => a.k - b.k).map(o => o.w);
 }
 function noteWord(word, ok){
@@ -1189,12 +1253,13 @@ function noteWord(word, ok){
 const isPen = (m) => m === 'penalty' || m === 'fast';
 function startQuiz(mode){
   const letters = state.letters.slice();
-  const wpool = state.words.filter(w => letters.includes(w.word[0].toUpperCase()));
+  const startsWith = (w) => letters.includes(w.word[0].toUpperCase());
+  let wpool = gw().filter(startsWith); if (!wpool.length) wpool = state.words.filter(startsWith);
   if (mode === 'words' && !wpool.length) { toast('אין מילים שמתאימות לאותיות הפעילות'); return; }
-  const vpool = state.words.filter(w => w.he);
+  const vpool = gw().filter(w => w.he);
   if (mode === 'vocab' && new Set(vpool.map(w => w.he)).size < 4) { toast('צריך לפחות 4 מילים עם תרגום בעברית'); return; }
   const padN = mode === 'fast' ? 60 : state.rounds; // Fast Attack needs a long list
-  G = { mode, letters, lpool: padTo(shuffle(letters), padN), wpool: padTo(smartOrder(wpool), padN), vpool: padTo(smartOrder(vpool), padN),
+  G = { mode, letters, lpool: padTo(shuffle(weightedLetters(letters)), padN), wpool: padTo(smartOrder(wpool), padN), vpool: padTo(smartOrder(vpool), padN),
         i: 0, goals: 0, miss: 0, gcount: 0, streak: 0, bestStreak: 0, lock: false, rounds: state.rounds };
   $('play').classList.toggle('pen', isPen(mode));
   if (mode === 'fast') { G.rounds = 1e9; show('play'); startClock($('clock'), 45000, finishFast); }
@@ -1332,13 +1397,13 @@ function finishQuiz(){
 /* ---------- catch the falling balls ---------- */
 function startCatch(kind){
   const word = kind === 'word';
-  const pool = word ? picWords() : [];
+  const pool = word ? picWords(10) : [];
   if (word && pool.length < 5) { toast('צריך לפחות 5 מילים עם תמונה'); return; }
   show('catch');
   const cv = $('cv'), dpr = window.devicePixelRatio || 1;
   cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
   const W = cv.clientWidth, H = cv.clientHeight;
-  C = { kind, mode: word ? 'catchw' : 'catch', letters: state.letters.slice(), pool, q: [], imgs: {}, score: 0, lives: 3, goal: state.rounds, items: [], kx: W / 2, ky: H - 70, W, H, dpr, run: true, spawn: 0, last: performance.now(), target: '' };
+  C = { kind, mode: word ? 'catchw' : 'catch', letters: state.letters.slice(), wl: weightedLetters(state.letters), pool, q: [], imgs: {}, score: 0, lives: 3, goal: state.rounds, items: [], kx: W / 2, ky: H - 70, W, H, dpr, run: true, spawn: 0, last: performance.now(), target: '' };
   pool.forEach(w => { const u = artOf(w); if (u) { const im = new Image(); im.src = u; C.imgs[wkey(w)] = im; } });
   const hud = () => {
     $('cLives').textContent = '❤️'.repeat(C.lives) + '🖤'.repeat(3 - C.lives); $('cScore').textContent = C.score + '/' + C.goal;
@@ -1352,7 +1417,7 @@ function startCatch(kind){
       if (!C.q.length) C.q = smartOrder(C.pool);
       let w = C.q.shift(); if (C.target && wkey(w) === wkey(C.target) && C.q.length) { const n = C.q.shift(); C.q.push(w); w = n; }
       C.target = w; hud(); speak(w.word);
-    } else { const o = C.letters.filter(l => l !== C.target); C.target = o[Math.random() * o.length | 0]; hud(); speakLetter(C.target); }
+    } else { const o = weightedLetters(C.letters.filter(l => l !== C.target)); C.target = o[Math.random() * o.length | 0]; hud(); speakLetter(C.target); }
   };
   const say = $('cSay'); say.hidden = !word; say.onclick = () => C && C.run && C.target && (word ? speak(C.target.word) : speakLetter(C.target));
   C.newTarget(); startClock($('cClock'));
@@ -1385,7 +1450,7 @@ function catchLoop(now){
       const w = Math.random() < .45 ? C.target : others[Math.random() * others.length | 0];
       C.items.push({ x: 36 + Math.random() * (C.W - 72), y: -40, v: 120 + Math.min(C.score, 12) * 12 + Math.random() * 30, w });
     } else {
-    const l = Math.random() < .45 ? C.target : C.letters[Math.random() * C.letters.length | 0];
+    const l = Math.random() < .45 ? C.target : C.wl[Math.random() * C.wl.length | 0];
     C.items.push({ x: 28 + Math.random() * (C.W - 56), y: -30, v: 130 + Math.min(C.score, 12) * 14 + Math.random() * 40, l, t: Math.random() < .5 ? l : l.toLowerCase() }); // l = the letter, t = how it is drawn (capital or small)
     }
   }
@@ -1420,7 +1485,7 @@ function catchLoop(now){
 }
 
 /* ---------- shared finish for hunt + maze (+3s per mistake so tapping at random doesn't win) ---------- */
-function pickTarget(){ return state.letters[Math.random() * state.letters.length | 0]; }
+function pickTarget(){ const a = weightedLetters(state.letters); return a[Math.random() * a.length | 0]; }
 function finishFind(mode, mistakes, text){
   const ms = stopClock() + mistakes * 3000, r = state.records; r.matches++;
   const timeNote = recordTime(mode, ms), qr = questCheck(mode, { mist: mistakes }), card = qr.card;
@@ -1430,9 +1495,9 @@ function finishFind(mode, mistakes, text){
 /* ---------- letter hunt: tap every target letter (N, n) and every word that starts with it ---------- */
 function startHunt(){
   const T = pickTarget(), letters = state.letters, first = w => w.word[0].toUpperCase();
-  const tiles = smartOrder(state.words.filter(w => first(w) === T)).slice(0, 2).map(w => ({ ok: true, word: w }));
+  const tiles = smartOrder(gw().filter(w => first(w) === T)).slice(0, 2).map(w => ({ ok: true, word: w }));
   for (let k = 0; tiles.length < 6; k++) tiles.push({ ok: true, t: k % 2 ? T.toLowerCase() : T });
-  smartOrder(state.words.filter(w => first(w) !== T && letters.includes(first(w)))).slice(0, 2).forEach(w => tiles.push({ ok: false, word: w }));
+  smartOrder(gw().filter(w => first(w) !== T && letters.includes(first(w)))).slice(0, 2).forEach(w => tiles.push({ ok: false, word: w }));
   const others = letters.filter(l => l !== T);
   while (tiles.length < 12) { const l = others[Math.random() * others.length | 0]; tiles.push({ ok: false, t: Math.random() < .5 ? l : l.toLowerCase() }); }
   H = { T, found: 0, mist: 0, total: 6 };
@@ -1514,7 +1579,7 @@ function mzHandle(e){ // works for taps and for dragging a finger along the path
 function startFlash(){ $('fcPick').classList.add('on'); }
 function startFlashSet(cat){
   $('fcPick').classList.remove('on');
-  const base = cat === 'letters' ? state.words.filter(w => state.letters.includes(w.word[0].toUpperCase())) : cat === 'all' ? state.words : state.words.filter(w => w.cat === cat);
+  const base = cat === 'letters' ? gw().filter(w => state.letters.includes(w.word[0].toUpperCase())) : cat === 'all' ? gw() : gw().filter(w => w.cat === cat);
   const pool = smartOrder(base);
   if (!pool.length) { toast('אין מילים בסט הזה'); return;}
   FL = { words: pool.slice(0, state.rounds), i: 0, ok: 0, missed: [], shown: false };
@@ -1555,7 +1620,7 @@ function finishFlash(){
 
 /* ---------- memory cards ---------- */
 function startMemory(){
-  const n = Math.min(6, state.letters.length), L = shuffle(state.letters).slice(0, n);
+  const n = Math.min(6, state.letters.length), L = shuffle(state.letters).sort((a, b) => isFocusL(b) - isFocusL(a)).slice(0, n); // starred letters first
   const cards = shuffle(L.flatMap(l => [{ l, t: l }, { l, t: l.toLowerCase() }]));
   M = { cards, open: [], matched: 0, moves: 0, lock: false, pairs: n };
   const cols = [3, 4, 5].find(c => cards.length % c === 0 && cards.length / c <= 4) || 4;
@@ -1588,7 +1653,8 @@ function finishMemory(){
 }
 
 /* ---------- picture games: match / find the picture of a word (no reading needed) ---------- */
-const picWords = () => state.words.filter(w => (w.emoji || artOf(w)) && w.cat !== 'phrase'); // phrases like 'I am' can't be told by a picture
+const picFilter = (w) => (w.emoji || artOf(w)) && w.cat !== 'phrase'; // phrases like 'I am' can't be told by a picture
+const picWords = (min = 12) => gwTop(min, picFilter);
 const picKey = (w) => artOf(w) || w.emoji;
 function pickPics(list, n, avoid = new Set()){ // n words with different pictures, least-seen first
   const out = [], seen = new Set(avoid);
@@ -1598,7 +1664,7 @@ function pickPics(list, n, avoid = new Set()){ // n words with different picture
 function picNode(w, tag, cls){ const a = artOf(w); if (a) { const im = document.createElement('img'); im.alt = ''; im.src = a; return im; } return mk(tag || 'span', cls || 'pe', w.emoji || '❓'); }
 
 function startWMem(){
-  const words = pickPics(smartOrder(picWords()), 6);
+  const words = pickPics(smartOrder(picWords(8)), 6);
   if (words.length < 6) { toast('צריך לפחות 6 מילים עם תמונה שונה'); return; }
   const cards = shuffle(words.flatMap(w => [{ w, pic: true }, { w, pic: false }]));
   WM = { cards, open: [], matched: 0, moves: 0, lock: false, pairs: words.length };
@@ -1681,7 +1747,7 @@ function wsPlace(words){ // returns { grid, spots } or null; words may cross whe
   return { grid, spots };
 }
 function startWSearch(){
-  const list = picWords().filter(w => /^[A-Za-z]{3,6}$/.test(w.word)), words = [], keys = new Set();
+  const list = gwTop(12, w => picFilter(w) && /^[A-Za-z]{3,6}$/.test(w.word)), words = [], keys = new Set();
   for (const w of smartOrder(list)) { // 5 separate words: none may be part of another (e.g. 'man' with 'woman'), pictures all different
     const u = w.word.toUpperCase();
     if (keys.has(picKey(w)) || words.some(x => x.word.toUpperCase().includes(u) || u.includes(x.word.toUpperCase()))) continue;
@@ -1771,12 +1837,7 @@ $('resetStats').onclick = () => { if (confirm('לאפס את הסטטיסטיק�
 function renderParents(){
   $('pQuest').hidden = $('pQlog').hidden = !QUESTS_ENABLED;
   renderVoices(); renderCoverage(); renderGuesses(); renderQlog();
-  const lp = $('letterPick'); lp.textContent = '';
-  ALPHA.forEach(l => {
-    const b = document.createElement('button'); b.textContent = l; b.className = state.letters.includes(l) ? 'sel' : '';
-    b.onclick = () => { const i = state.letters.indexOf(l); if (i >= 0) state.letters.splice(i, 1); else state.letters.push(l); b.classList.toggle('sel'); save(); };
-    lp.appendChild(b);
-  });
+  renderGroups();
   const wl = $('wList'); wl.textContent = '';
   state.words.forEach(w => {
     const row = document.createElement('div'); row.className = 'w';
@@ -1813,8 +1874,94 @@ function renderVoices(){
   });
 }
 const l2 = (L) => ' ' + L.toLowerCase();
-$('lAll').onclick = () => { state.letters = ALPHA.slice(); save(); renderParents(); };
-$('lNone').onclick = () => { state.letters = []; save(); renderParents(); };
+
+/* ---------- groups of words / letters + focus (parents area) ---------- */
+const grpOf = (id) => state.groups.find(g => g.id === id);
+function renderGroups(){
+  const fill = (sel, kind, active, allLbl) => { sel.textContent = ''; const o0 = document.createElement('option'); o0.value = ''; o0.textContent = allLbl; sel.appendChild(o0);
+    state.groups.filter(g => g.kind === kind).forEach(g => { const o = document.createElement('option'); o.value = g.id; o.textContent = `${g.name} (${g.items.length})`; sel.appendChild(o); }); sel.value = active; };
+  fill($('agWords'), 'words', state.activeGroup.words, 'כל המילים'); fill($('agLetters'), 'letters', state.activeGroup.letters, 'כל האותיות');
+  const warn = [], fw = Object.keys(state.focus.words).length, fl = Object.keys(state.focus.letters).length;
+  if (state.letters.length < 2) warn.push('⚠️ בקבוצת האותיות הפעילה יש פחות מ-2 אותיות – המשחקים לא יתחילו.');
+  const pics = gw().filter(picFilter).length; if (pics < 12) warn.push(`ℹ️ במילים הפעילות יש ${pics} מילים עם תמונה. משחקי התמונות ישלימו מילים נוספות כדי שיהיה מספיק.`);
+  if (fw || fl) warn.push(`⭐ בפוקוס: ${fl} אותיות, ${fw} מילים.`);
+  $('agWarn').innerHTML = warn.map(esc).join('<br>');
+  const gl = $('grpList'); gl.textContent = '';
+  state.groups.forEach(g => {
+    const on = state.activeGroup[g.kind] === g.id, row = mk('div', 'grow' + (on ? ' on' : ''));
+    const nm = mk('b', '', (g.kind === 'letters' ? '🔤 ' : '📖 ') + g.name); nm.appendChild(mk('small', '', ` · ${g.items.length} ${g.kind === 'letters' ? 'אותיות' : 'מילים'}${on ? ' · פעילה ✓' : ''}`));
+    const act = mk('button', 'btn small' + (on ? ' ghost' : ''), on ? 'כבויה' : 'הפעלה'); act.style.margin = '0';
+    act.onclick = () => setActiveGroup(g.kind, on ? '' : g.id);
+    const ed = mk('button', 'btn small ghost', '✏️'); ed.style.margin = '0'; ed.onclick = () => openGroupEd(g.kind, g.id);
+    row.append(nm, act, ed); gl.appendChild(row);
+  });
+}
+function setActiveGroup(kind, id){ state.activeGroup[kind] = id; applyActiveLetters(state); save(); renderParents(); }
+$('agWords').onchange = () => setActiveGroup('words', $('agWords').value);
+$('agLetters').onchange = () => setActiveGroup('letters', $('agLetters').value);
+$('gNewW').onclick = () => openGroupEd('words', null); $('gNewL').onclick = () => openGroupEd('letters', null);
+$('gFocusW').onclick = () => openGroupEd('words', null, true); $('gFocusL').onclick = () => openGroupEd('letters', null, true);
+
+let GE = null;
+const geItems = (kind) => kind === 'letters' ? ALPHA.map(l => ({ key: l })) : state.words.slice().sort((a, b) => a.word.localeCompare(b.word)).map(w => ({ key: wkey(w), w }));
+function openGroupEd(kind, id, focusOnly){
+  const g = id ? grpOf(id) : null;
+  GE = { kind, id: g ? g.id : '', focusOnly: !!focusOnly, sel: new Set(g ? g.items : []), drag: null };
+  $('geTitle').textContent = focusOnly ? (kind === 'letters' ? '⭐ פוקוס אותיות' : '⭐ פוקוס מילים') : g ? 'עריכת קבוצה' : kind === 'letters' ? 'קבוצת אותיות חדשה' : 'קבוצת מילים חדשה';
+  $('geName').value = g ? g.name : ''; $('geName').hidden = !!focusOnly; $('geTools').hidden = $('geSave').hidden = !!focusOnly; $('geDel').hidden = !g || !!focusOnly;
+  $('geHint').textContent = focusOnly ? 'לחצו על ⭐ או על התא כדי להפעיל או לבטל פוקוס. הפוקוס נשמר מיד.' : 'לחצו על תא כדי לבחור אותו. אפשר גם לגרור את האצבע משמאל לימין כדי לבחור כמה תאים ברצף. ⭐ = פוקוס.';
+  drawGroupTable(); show('groupEd');
+}
+function drawGroupTable(){
+  const t = $('geTable'); t.textContent = ''; t.className = 'gtable' + (GE.kind === 'letters' ? ' gl5' : '');
+  geItems(GE.kind).forEach(it => {
+    const c = document.createElement('div'); c.className = 'gc' + (GE.kind === 'letters' ? ' lt' : ''); c.dataset.k = it.key;
+    if (GE.kind === 'letters') c.textContent = it.key + ' ' + it.key.toLowerCase(); else { c.appendChild(picNode(it.w)); c.appendChild(mk('span', '', it.w.word)); }
+    const st = mk('span', 'gs', '★'); st.dataset.star = '1'; c.appendChild(st); t.appendChild(c);
+  });
+  paintGroupTable();
+}
+const geFocus = () => state.focus[GE.kind];
+function paintGroupTable(){
+  [...$('geTable').children].forEach(c => { c.classList.toggle('sel', !GE.focusOnly && GE.sel.has(c.dataset.k)); c.classList.toggle('fo', !!geFocus()[c.dataset.k]); });
+  $('geCount').textContent = GE.sel.size + (GE.kind === 'letters' ? ' אותיות נבחרו' : ' מילים נבחרו');
+}
+// tap = toggle; drag across cells (left to right) = select/unselect the whole run
+const geCell = (e) => { const el = document.elementFromPoint(e.clientX, e.clientY); return el && el.closest ? el.closest('.gc') : null; };
+const geToggleFocus = (k) => { const f = geFocus(); if (f[k]) delete f[k]; else f[k] = true; save(); paintGroupTable(); };
+$('geTable').onpointerdown = (e) => {
+  const c = geCell(e); if (!c) return;
+  if (e.target.dataset && e.target.dataset.star) { geToggleFocus(c.dataset.k); GE.drag = null; return; }
+  if (GE.focusOnly) { GE.drag = null; GE.tapFocus = c.dataset.k; return; }
+  GE.drag = { start: c, paint: !GE.sel.has(c.dataset.k), moved: false };
+};
+$('geTable').onpointermove = (e) => {
+  const d = GE && GE.drag; if (!d) return; const c = geCell(e); if (!c || (c === d.start && !d.moved)) return;
+  if (!d.moved) { d.moved = true; geApply(d.start.dataset.k, d.paint); }
+  geApply(c.dataset.k, d.paint); paintGroupTable();
+};
+$('geTable').onpointerup = (e) => {
+  if (GE.focusOnly) { const c = geCell(e); if (c && GE.tapFocus === c.dataset.k) geToggleFocus(c.dataset.k); GE.tapFocus = null; return; }
+  const d = GE.drag; GE.drag = null; if (d && !d.moved) { geApply(d.start.dataset.k, d.paint); paintGroupTable(); }
+};
+$('geTable').onpointercancel = () => { if (GE) { GE.drag = null; GE.tapFocus = null; } };
+const geApply = (k, on) => { if (on) GE.sel.add(k); else GE.sel.delete(k); };
+$('geAll').onclick = () => { geItems(GE.kind).forEach(it => GE.sel.add(it.key)); paintGroupTable(); };
+$('geNone').onclick = () => { GE.sel.clear(); paintGroupTable(); };
+$('geBack').onclick = () => { save(); renderParents(); show('parents'); };
+$('geSave').onclick = () => {
+  const name = $('geName').value.trim().slice(0, 24);
+  if (!name) { toast('צריך לתת שם לקבוצה'); return; }
+  if (!GE.sel.size) { toast('בחרו לפחות פריט אחד'); return; }
+  const items = [...GE.sel]; let g = GE.id ? grpOf(GE.id) : null;
+  if (g) { g.name = name; g.items = items; } else { g = { id: 'g' + Date.now().toString(36), kind: GE.kind, name, items }; state.groups.push(g); }
+  applyActiveLetters(state); save(); renderParents(); show('parents'); toast('הקבוצה נשמרה ✓');
+};
+$('geDel').onclick = () => {
+  if (!GE.id || !confirm('למחוק את הקבוצה?')) return;
+  state.groups = state.groups.filter(g => g.id !== GE.id); if (state.activeGroup[GE.kind] === GE.id) state.activeGroup[GE.kind] = '';
+  applyActiveLetters(state); save(); renderParents(); show('parents');
+};
 
 let pendingImg = '';
 // Reads an image file, scales it down (max 256px) and returns a small JPEG data URL.
@@ -1855,7 +2002,7 @@ $('nlAdd').onclick = () => {
   const L = $('nlL').value.trim().toUpperCase();
   if (!/^[A-Z]$/.test(L)) { toast('יש להזין אות אחת באנגלית (A–Z)'); return; }
   state.letterInfo[L] = { ...(state.letterInfo[L] || {}), name: $('nlName').value.trim().slice(0, 16) || HEB_NAME[L], sound: $('nlSound').value.trim().slice(0, 16) || HEB_SOUND[L] };
-  if (!state.letters.includes(L)) state.letters.push(L);
+  { const g = grpOf(state.activeGroup.letters); if (g && !g.items.includes(L)) g.items.push(L); applyActiveLetters(state); }
   $('nlL').value = $('nlName').value = $('nlSound').value = ''; save(); renderParents(); toast('האות ' + L + ' נוספה ✓');
 };
 
