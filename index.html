@@ -250,15 +250,26 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .gc.sel{background:#bff5cf;border-color:#1aa84c}.gc.fo{box-shadow:0 0 0 3px #ffd60a}
 .gc img{height:30px;width:30px;object-fit:contain}.gc .pe{font-size:26px;line-height:1.1}.gc.lt{font-size:24px;min-height:54px}
 .gc .gs{position:absolute;top:0;right:2px;font-size:20px;line-height:1;padding:2px 3px;color:#c2c9c4}.gc.fo .gs{color:#f5a800}
-.journey{background:#f6f8f4;color:var(--ink);border-radius:20px;padding:10px 12px;margin:0 0 8px;flex-shrink:0}
-.journey h2{margin:0 0 2px;font-size:19px}.journey .jsub{font-size:13px;opacity:.85;margin:0 0 8px}
-.jmap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr;margin:6px 0 10px}
-.jn{position:relative;border:0;background:#fff;color:var(--ink);border-radius:16px;padding:8px 4px 6px;text-align:center;box-shadow:0 3px 0 #b8c4bd;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit}
-.jn .ji{font-size:32px;line-height:1.1}.jn .jt{font-size:12px;font-weight:900;direction:rtl;line-height:1.15}.jn .jnum{position:absolute;top:3px;left:6px;font-size:11px;font-weight:900;opacity:.55}
-.jn .jb{position:absolute;top:-8px;right:-6px;font-size:22px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.jn.done{background:#c9f5d6;box-shadow:0 3px 0 #86d6a0}.jn.done .ji{opacity:.55}.jn.cur{background:#fff6c2;box-shadow:0 0 0 3px #ffd60a,0 0 16px 3px rgba(255,214,10,.8);animation:cglow 1.6s ease-in-out infinite}
-.jn.fut{opacity:.7}
-.jgo{margin:6px 0 2px}
+.journey{margin:0 0 8px;flex-shrink:0;position:relative}
+.journey .jhead{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:18px;margin:2px 4px 6px}.journey .jhead small{font-size:13px;opacity:.85}
+.jmapw{position:relative;width:100%;aspect-ratio:360/1400;border-radius:22px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.35);direction:ltr}
+.jmapw>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mn{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:4px solid #fff;color:#fff;font-family:'Fredoka',sans-serif;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;
+  background:radial-gradient(circle at 35% 28%,#9be4ff 0,#2c9be6 45%,#1565b8 100%);box-shadow:0 5px 0 #0d4a8a,0 7px 10px rgba(0,0,0,.35);text-shadow:0 2px 0 rgba(0,0,0,.35);padding:0}
+.mn.fut{background:radial-gradient(circle at 35% 28%,#d8dde0 0,#9aa3a8 55%,#6c767c 100%);box-shadow:0 5px 0 #4b545a,0 7px 10px rgba(0,0,0,.3);font-size:28px}
+.mn.cur{width:84px;height:84px;font-size:40px;z-index:3;animation:mnPulse 1.4s ease-in-out infinite}
+.mn.done{background:radial-gradient(circle at 35% 28%,#aef5c0 0,#2ee66b 45%,#17a24a 100%);box-shadow:0 5px 0 #0f7a36,0 7px 10px rgba(0,0,0,.35)}
+@keyframes mnPulse{50%{box-shadow:0 5px 0 #0d4a8a,0 0 0 8px rgba(255,214,10,.85),0 0 26px 10px rgba(255,214,10,.7)}}
+.mn .mst{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:18px;letter-spacing:1px;color:#ffd60a;text-shadow:0 2px 0 #b07a00,0 0 4px rgba(0,0,0,.4);white-space:nowrap;pointer-events:none}
+.mn .mlab{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:5px;background:#fff;color:var(--ink);border-radius:12px;padding:2px 10px;font-family:'Heebo',sans-serif;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.3);direction:rtl;pointer-events:none}
+.mn.done .mlab{font-size:11px;padding:1px 8px;opacity:.9}
+.mn .mnum{position:absolute;top:-6px;left:-6px;min-width:24px;height:24px;border-radius:12px;background:#ffd60a;color:var(--ink);font-size:14px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;text-shadow:none}
+.mgift{position:absolute;transform:translate(-50%,-50%);font-size:40px;line-height:1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.4));animation:megaBob 1.6s ease-in-out infinite;pointer-events:none}
+.mgift.got{animation:none;font-size:30px}.mgift.big{font-size:64px}
+.mav{position:absolute;width:54px;transform:translate(-50%,-100%);z-index:4;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;filter:drop-shadow(0 4px 3px rgba(0,0,0,.45))}
+.mav svg{width:100%;height:auto;display:block;animation:avBounce .9s ease-in-out infinite}.mav.mv svg{animation:avHop .3s ease-in-out infinite}
+@keyframes avBounce{50%{transform:translateY(-6px)}}@keyframes avHop{50%{transform:translateY(-18px) rotate(6deg)}}
+.jgo{position:sticky;bottom:10px;z-index:6;margin:8px 0 0}
 .cabinet{background:rgba(0,0,0,.25);border-radius:16px;padding:8px 12px;margin:0 0 8px;text-align:center;flex-shrink:0}
 .cabinet b{display:block;font-size:15px;margin-bottom:4px}.cabinet .shelf{font-size:30px;letter-spacing:4px;min-height:38px;border-bottom:5px solid #8d5a3b}
 .cabinet .shelf i{font-style:normal;opacity:.3}
@@ -1033,7 +1044,7 @@ const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt
 function goHome(){
   save(); closeThink(); stopClock(); if (C) C.run = false; G = null; M = null; H = null; Z = null; FL = null; WM = null; WH = null; WS = null; closeWsPop(true);
   try { speechSynthesis.cancel(); } catch (_) {}
-  refreshHome(); show('home');
+  jScroll = true; refreshHome(); show('home');
 }
 document.querySelectorAll('[data-home]').forEach(b => b.addEventListener('click', goHome));
 const GAMES = [
@@ -1235,22 +1246,77 @@ function startJourneyStop(){
   ensureAudio(); const j = ensureJourney(), g = jSteps(j)[j.step]; if (!g) return;
   if (g === 'flash') { lastMode = 'flash'; startFlashSet('all'); } else startGame(g);
 }
-function renderJourney(){
-  const box = $('journey'), j = ensureJourney(), steps = jSteps(j); box.textContent = '';
-  const pending = j.step >= 9, curGame = steps[j.step];
-  box.append(mk('h2', '', '🗺️ המסלול שלי'), mk('p', 'jsub', pending ? 'סיימתם את כל המסלול! 🎉' : `שלב ${j.step + 1} מתוך 9 · סיימו כל משחק עד הסוף`));
-  const map = mk('div', 'jmap');
-  steps.forEach((g, i) => {
-    const gi = gameInfo(g), row = Math.floor(i / 3), col = row % 2 ? 2 - (i % 3) : i % 3; // snake path
-    const n = document.createElement('button'); n.className = 'jn ' + (i < j.step ? 'done' : i === j.step ? 'cur' : 'fut'); n.style.gridRow = row + 1; n.style.gridColumn = col + 1;
-    n.append(mk('span', 'jnum', i + 1), mk('span', 'ji', i < j.step ? '✅' : gi.icon), mk('span', 'jt', gi.title));
-    if (JREWARD[i]) n.appendChild(mk('span', 'jb', JREWARD[i] === 'prize' ? '🎁' : '🃏'));
-    n.onclick = () => { if (i === j.step) startJourneyStop(); else toast(i < j.step ? 'השלב הזה כבר הושלם ✓' : 'קודם משלימים את המשחק הקודם במסלול'); };
-    map.appendChild(n);
+// ---- the map: a winding path on a soccer pitch, drawn in code (viewBox 360 x 1400, start at the bottom, goal at the top) ----
+const MW = 360, MH = 1400, JPTS = [[180, 1285], [270, 1150], [92, 1010], [264, 870], [90, 730], [268, 590], [96, 450], [262, 315], [168, 195]], JGOAL = [180, 105];
+const jPos = (i) => i >= 9 ? JGOAL : JPTS[i];
+function mapPathPts(){ // the path as smooth curves (Catmull-Rom) + sampled points for keeping decorations off it
+  const P = [[180, 1400], ...JPTS, JGOAL], pt = (i) => P[Math.max(0, Math.min(P.length - 1, i))]; let d = `M${P[0][0]} ${P[0][1]}`; const samples = [];
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = pt(i - 1), p1 = pt(i), p2 = pt(i + 1), p3 = pt(i + 2), c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+    for (let t = 0; t <= 1; t += .05) { const u = 1 - t; samples.push([u * u * u * p1[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p2[0], u * u * u * p1[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p2[1]]); }
+  }
+  return { d, samples };
+}
+let mapSVGCache = '';
+function mapSVG(){
+  if (mapSVGCache) return mapSVGCache;
+  const { d, samples } = mapPathPts(); let seed = 11; const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+  let o = `<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd36f"/><stop offset="1" stop-color="#4cb85c"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#mg)"/>`;
+  for (let y = 0; y < MH; y += 70) if ((y / 70) % 2) o += `<rect y="${y}" width="${MW}" height="70" fill="#000" opacity=".06"/>`; // mowed stripes
+  o += `<g fill="none" stroke="#fff" stroke-width="3" opacity=".3"><circle cx="180" cy="700" r="78"/><line x1="0" y1="700" x2="${MW}" y2="700"/><circle cx="180" cy="700" r="4" fill="#fff"/><rect x="60" y="1250" width="240" height="160"/><rect x="110" y="1330" width="140" height="80"/><path d="M110 1250 A70 70 0 0 0 250 1250"/></g>`;
+  o += `<ellipse cx="38" cy="330" rx="58" ry="40" fill="#5fc8f0"/><ellipse cx="38" cy="330" rx="48" ry="30" fill="#8fdcf8" opacity=".6"/><ellipse cx="342" cy="980" rx="52" ry="36" fill="#5fc8f0"/><ellipse cx="342" cy="980" rx="42" ry="26" fill="#8fdcf8" opacity=".6"/>`;
+  o += `<path d="${d}" fill="none" stroke="#b98a4e" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#f0d79a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round" opacity=".7"/>`;
+  // goal + stands at the top
+  o += `<rect x="40" y="0" width="280" height="46" rx="8" fill="#37474f"/>` + Array.from({ length: 28 }, (_, i) => `<circle cx="${52 + i * 9.6}" cy="${10 + (i % 3) * 11}" r="3.5" fill="${['#ff5252', '#ffd60a', '#fff', '#4aa3ff'][i % 4]}"/>`).join('');
+  o += `<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M128 100 V54 H232 V100"/></g><g stroke="#fff" stroke-width="1.5" opacity=".6">` + Array.from({ length: 9 }, (_, i) => `<line x1="${138 + i * 10.5}" y1="54" x2="${138 + i * 10.5}" y2="100"/>`).join('') + `<line x1="128" y1="68" x2="232" y2="68"/><line x1="128" y1="84" x2="232" y2="84"/></g>`;
+  // scenery: trees, bushes, stones, flowers, balls, cones, corner flags (kept away from the path)
+  const items = [];
+  for (let n = 0, tries = 0; n < 44 && tries < 900; tries++) {
+    const x = 14 + rnd() * (MW - 28), y = 130 + rnd() * (MH - 200), r = rnd();
+    if (samples.some(([sx, sy]) => Math.hypot(sx - x, sy - y) < 50)) continue; if (items.some(it => Math.hypot(it.x - x, it.y - y) < 42)) continue;
+    if (y > 640 && y < 760 && Math.abs(x - 180) < 90) continue; // keep the centre circle clear
+    items.push({ x, y, t: r < .42 ? 'tree' : r < .62 ? 'bush' : r < .74 ? 'rock' : r < .88 ? 'flower' : r < .94 ? 'ball' : 'cone' }); n++;
+  }
+  items.sort((a, b) => a.y - b.y).forEach(({ x, y, t }) => {
+    if (t === 'tree') o += `<ellipse cx="${x}" cy="${y + 20}" rx="16" ry="5" fill="#000" opacity=".15"/><rect x="${x - 3}" y="${y}" width="6" height="22" rx="2" fill="#8d5a3b"/><circle cx="${x}" cy="${y - 8}" r="19" fill="#2f9e44"/><circle cx="${x - 7}" cy="${y - 14}" r="11" fill="#51cf66"/><circle cx="${x + 9}" cy="${y - 4}" r="10" fill="#2b8a3e"/>`;
+    else if (t === 'bush') o += `<ellipse cx="${x}" cy="${y}" rx="17" ry="11" fill="#2b8a3e"/><ellipse cx="${x - 5}" cy="${y - 3}" rx="10" ry="7" fill="#51cf66"/>`;
+    else if (t === 'rock') o += `<polygon points="${x - 14},${y + 8} ${x - 8},${y - 8} ${x + 6},${y - 10} ${x + 15},${y + 8}" fill="#adb5bd"/><polygon points="${x - 8},${y - 8} ${x + 6},${y - 10} ${x + 2},${y}" fill="#dee2e6"/>`;
+    else if (t === 'flower') o += `<circle cx="${x - 5}" cy="${y}" r="3.5" fill="#fff"/><circle cx="${x + 4}" cy="${y - 3}" r="3.5" fill="#fff"/><circle cx="${x}" cy="${y + 4}" r="3.5" fill="#fff"/><circle cx="${x}" cy="${y}" r="2.5" fill="#ffd60a"/>`;
+    else if (t === 'ball') o += `<text x="${x}" y="${y + 8}" font-size="22" text-anchor="middle">⚽</text>`;
+    else o += `<polygon points="${x},${y - 14} ${x - 8},${y + 8} ${x + 8},${y + 8}" fill="#ff922b"/><rect x="${x - 9}" y="${y + 8}" width="18" height="3" rx="1.5" fill="#e8590c"/><rect x="${x - 4}" y="${y - 2}" width="8" height="3" fill="#fff"/>`;
   });
-  box.appendChild(map);
+  o += `<g><rect x="14" y="1360" width="3" height="30" fill="#fff"/><polygon points="17,1360 34,1367 17,1374" fill="#ff4d4d"/><rect x="343" y="1360" width="3" height="30" fill="#fff"/><polygon points="343,1360 326,1367 343,1374" fill="#ff4d4d"/></g>`;
+  mapSVGCache = o; return o;
+}
+let jShown = null, jScroll = true; // jShown: the stop the avatar was last shown at (so it can hop to the new one); jScroll: scroll the map to the current stop
+function renderJourney(){
+  const box = $('journey'), j = ensureJourney(), steps = jSteps(j), me = curPlayer(); box.textContent = '';
+  const pending = j.step >= 9, curGame = steps[j.step], pct = (x, y) => `left:${(x / MW * 100).toFixed(2)}%;top:${(y / MH * 100).toFixed(2)}%`;
+  const head = mk('div', 'jhead'); head.append(mk('span', '', '🗺️ המסלול שלי'), mk('small', '', pending ? '🎉 סיימתם את המסלול!' : `שלב ${j.step + 1} מתוך 9`)); box.appendChild(head);
+  const w = mk('div', 'jmapw'); w.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="none">${mapSVG()}</svg>`; box.appendChild(w);
+  // gifts on the path where a card is given, and the big prize at the goal
+  [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : ''), i < j.step ? '✅' : '🎁'); g.style.cssText = pct((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); w.appendChild(g); });
+  const big = mk('div', 'mgift big', pending ? '🎁' : '🏆'); big.style.cssText = pct(JGOAL[0], JGOAL[1] + 8); w.appendChild(big);
+  let curNode = null;
+  steps.forEach((g, i) => {
+    const gi = gameInfo(g), n = document.createElement('button'), st = i < j.step ? 'done' : i === j.step ? 'cur' : 'fut';
+    n.className = 'mn ' + st; n.style.cssText = pct(JPTS[i][0], JPTS[i][1]); n.setAttribute('aria-label', gi.title);
+    if (st === 'fut') n.textContent = '🔒';
+    else if (st === 'cur') { n.textContent = gi.icon; n.append(mk('span', 'mnum', i + 1), mk('span', 'mlab', gi.title)); curNode = n; }
+    else { n.textContent = i + 1; n.append(mk('span', 'mst', '★★★'), mk('span', 'mlab', gi.title)); }
+    n.onclick = () => { if (st === 'cur') startJourneyStop(); else toast(st === 'done' ? 'השלב הזה כבר הושלם ✓' : 'עוד נעול 🔒 – קודם משלימים את המשחק הקודם'); };
+    w.appendChild(n);
+  });
+  // his shirt stands on the current stop, and hops along the path to the new one after a game
+  const av = mk('div', 'mav'); av.innerHTML = me ? shirtSVG(me.color, me.num) : '⚽'; w.appendChild(av);
+  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= 9 ? 36 : 40}px)`; };
+  const from = jShown == null || jShown > j.step ? j.step : jShown; place(from);
+  if (from < j.step) setTimeout(() => { av.classList.add('mv'); place(j.step); setTimeout(() => av.classList.remove('mv'), 1250); }, 500);
+  jShown = j.step;
   const go = mk('button', 'btn green jgo', pending ? '🎁 פתחו את הפרס הגדול!' : `▶ ${gameInfo(curGame).icon} ${gameInfo(curGame).title}`);
   go.onclick = () => pending ? startPrize() : startJourneyStop(); box.appendChild(go);
+  if (jScroll) { jScroll = false; setTimeout(() => { const t = curNode || big; if (t && $('home').classList.contains('on')) t.scrollIntoView({ block: 'center' }); }, 120); }
   // trophy cabinet
   const cab = $('cabinet'); cab.textContent = ''; const n = state.trophies.length;
   const shelf = mk('div', 'shelf'); if (n) state.trophies.slice(-12).forEach((t, i) => shelf.appendChild(mk('span', '', TROPHY_ICONS[Math.min(n - Math.min(n, 12) + i, TROPHY_ICONS.length - 1)]))); else shelf.appendChild(mk('i', '', '🏆🏆🏆'));
@@ -1305,7 +1371,7 @@ function prizeFinish(){
   const me = curPlayer(); state.trophies.push({ t: Date.now(), name: me ? me.name : '' }); state.journey = null; ensureJourney();
   const comp = PZ && PZ.cards.find(c => c.completes != null); PZ = null; clearInterval(pzIv);
   const b = prizeBox(); b.classList.remove('on'); b.textContent = ''; b.style.background = '';
-  save(); refreshHome(); show('home');
+  save(); jScroll = true; refreshHome(); show('home');
   if (comp) setTimeout(() => megaCelebrate(comp.completes), 400);
 }
 
