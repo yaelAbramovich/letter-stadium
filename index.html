@@ -282,6 +282,7 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
 .mn.done .mlab{font-size:12px;opacity:.9}.mn.cur .mlab{font-size:16px;margin-top:8px}
 .mgift{position:absolute;transform:translate(-50%,-50%);width:46px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.55));animation:giftBob 2s ease-in-out infinite;pointer-events:none}
 .mgift svg{display:block;width:100%}
+.mgift.got.card{animation:none;width:48px;height:auto;border-radius:0;background:none;border:0;display:block}.mgift.got.card svg{width:100%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6))}
 .mgift.got{animation:none;width:42px;height:42px;border-radius:50%;background:rgba(8,14,11,.85);border:1.5px solid #d4af37;display:flex;align-items:center;justify-content:center}.mgift.got svg{width:24px}
 .mav{position:absolute;width:62px;transform:translate(-50%,-100%);z-index:4;pointer-events:none;transition:left 1.2s ease-in-out,top 1.2s ease-in-out;filter:drop-shadow(0 5px 3px rgba(0,0,0,.55))}
 .mav svg{width:100%;height:auto;display:block;animation:avBounce 1.1s ease-in-out infinite}.mav.mv svg{animation:avHop .3s ease-in-out infinite}
@@ -956,6 +957,7 @@ function sanitize(d){
   let journey = null; // the game map: flashcards, 7 games, flashcards
   if (isObj(d.journey) && Array.isArray(d.journey.order) && d.journey.order.length === 7 && new Set(d.journey.order).size === 7 && d.journey.order.every(g => JOURNEY_GAMES.includes(g)))
     journey = { order: d.journey.order.slice(), step: Math.min(9, num(d.journey.step)), pz: Array.isArray(d.journey.pz) ? d.journey.pz.filter(id => CARDS.some(c => c.id === id)).slice(0, 3) : null, prog: null };
+  if (journey) { journey.got = {}; if (isObj(d.journey.got)) [0, 3, 6].forEach(k => { const id = d.journey.got[k]; if (CARDS.some(c => c.id === id)) journey.got[k] = id; }); } // which card each gift on the map gave
   if (journey && isObj(d.journey.prog) && num(d.journey.prog.step) === journey.step && journey.step < 9 && isObj(d.journey.prog.snap)) journey.prog = { step: journey.step, p: Math.max(0, Math.min(1, +d.journey.prog.p || 0)), snap: d.journey.prog.snap };
   const trophies = (Array.isArray(d.trophies) ? d.trophies : []).filter(isObj).slice(-200).map(t => ({ t: num(t.t), name: String(t.name || '').slice(0, 14) }));
   return { ver: num(d.ver), letters, words, cards, players, me, letterInfo, wstats, rounds, pbs, guesses, quest, qlog, groups, activeGroup, focus, journey, trophies,
@@ -1283,6 +1285,7 @@ function journeyAdvance(finished){
   if (finished === false) { j.prog = null; return { card: null, msg: '🗺️ כדי להמשיך במסלול צריך לסיים את המשחק עד הסוף. נסו שוב!', prize: false, counted: false }; }
   const done = j.step; j.step++; j.prog = null;
   const rw = JREWARD[done], card = rw === 'card' ? grantCard('next') : null;
+  if (card) (j.got || (j.got = {}))[done] = card.id;
   return { card, msg: '', prize: rw === 'prize', counted: true, step: done };
 }
 function startJourneyStop(){ homeTab = 'map';
@@ -1374,7 +1377,7 @@ function renderJourney(){
   const head = mk('div', 'jhead'); head.append(mk('span', '', 'המסלול שלי'), mk('small', '', pending ? 'המסלול הושלם – זמן לבעוט לשער!' : `שלב ${j.step + 1} מתוך 9`)); box.appendChild(head);
   const w = mk('div', 'jmapw'); w.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="none">${mapSVG()}</svg>`; box.appendChild(w);
   // gifts on the path where a card is given, and the big prize at the goal
-  [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : '')); g.innerHTML = i < j.step ? checkSVG() : packSVG(); g.style.cssText = pct(a[0] + (b[0] - a[0]) * .42, a[1] + (b[1] - a[1]) * .42); w.appendChild(g); });
+  [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : '')); const got = i < j.step && j.got && CARDS.find(c => c.id === j.got[i]); if (got) { g.classList.add('card'); g.innerHTML = cardSVG(got, true); } else g.innerHTML = i < j.step ? checkSVG() : packSVG(); g.style.cssText = pct(a[0] + (b[0] - a[0]) * .42, a[1] + (b[1] - a[1]) * .42); w.appendChild(g); });
   // the goalkeeper in the goal, and the ball on the penalty spot (tap it, or the button, to shoot once the whole route is done)
   const net = mk('div', 'jnet'); net.style.cssText = `left:${(120 / MW * 100).toFixed(2)}%;top:${(24 / MH * 100).toFixed(2)}%;width:${(120 / MW * 100).toFixed(2)}%;height:${(56 / MH * 100).toFixed(2)}%`; w.appendChild(net);
   const kp = mk('div', 'kp'); kp.innerHTML = keeperSVG(); kp.style.cssText = pct(JKEEP[0], JKEEP[1]); w.appendChild(kp);
