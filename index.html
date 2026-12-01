@@ -220,6 +220,8 @@ input[type=text],input[type=number]{flex:1;min-width:0;border:0;border-radius:12
 .wsg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;direction:ltr;touch-action:none;-webkit-user-select:none;user-select:none;flex-shrink:0}
 .wsg div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);border-radius:10px;font-family:'Fredoka',sans-serif;font-weight:700;font-size:24px}
 .wsg .sel{background:var(--gold)}.wsg .fnd{background:var(--ok)}
+.wsg .fnd.k0,.wsc.done.k0{background:#ff8787;box-shadow:0 3px 0 #d6504f}.wsg .fnd.k1,.wsc.done.k1{background:#74c0fc;box-shadow:0 3px 0 #3a8fd0}.wsg .fnd.k2,.wsc.done.k2{background:#ffe066;box-shadow:0 3px 0 #c9a416}.wsg .fnd.k3,.wsc.done.k3{background:#d0bfff;box-shadow:0 3px 0 #8f78d6}.wsg .fnd.k4,.wsc.done.k4{background:#ffa94d;box-shadow:0 3px 0 #d17a14}
+.wsg .fnd[class*=' k']{box-shadow:none}
 .wspop{background:#fff;color:var(--ink);border-radius:28px;padding:18px 24px;text-align:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 .wspop img{width:min(60vw,240px);height:min(60vw,240px);object-fit:contain}.wspop .pe{font-size:min(40vw,170px);line-height:1.1}
 .wspop b{display:block;font-family:'Fredoka',sans-serif;font-size:48px}
@@ -2100,7 +2102,7 @@ function startWSearch(snap){
   });
   const g = $('wsGrid'); g.textContent = '';
   for (let r = 0; r < WSN; r++) for (let c = 0; c < WSN; c++) { const d = document.createElement('div'); d.dataset.r = r; d.dataset.c = c; d.textContent = pl.grid[r][c]; g.appendChild(d); }
-  WS.words.filter(x => x.found).forEach(x => { x.el.classList.add('done'); x.spot.split(';').forEach(pt => { const [r, c] = pt.split(',').map(Number); g.children[r * WSN + c].classList.add('fnd'); }); });
+  WS.words.forEach((x, k) => { if (!x.found) return; x.el.classList.add('done', 'k' + k); x.spot.split(';').forEach(pt => { const [r, c] = pt.split(',').map(Number); g.children[r * WSN + c].classList.add('fnd', 'k' + k); }); });
   g.onpointerdown = (e) => { const t = wsCell(e); if (!t) return; WS.down = true; WS.start = t; wsSelect(t, t); try { g.setPointerCapture(e.pointerId); } catch (_) {} };
   g.onpointermove = (e) => { if (!WS || !WS.down) return; const t = wsCell(e); if (t) wsSelect(WS.start, t); };
   g.onpointerup = g.onpointercancel = (e) => { if (!WS || !WS.down) return; WS.down = false; wsRelease(wsCell(e) || WS.start); };
@@ -2128,7 +2130,7 @@ function wsCheck(cells){
   const pos = cells.map(c => c.dataset.r + ',' + c.dataset.c), fwd = pos.join(';'), bwd = pos.slice().reverse().join(';');
   const hit = WS.words.find(x => x.spot === fwd || x.spot === bwd); // only the word's own place in the grid counts
   if (hit && !hit.found) {
-    hit.found = true; WS.found++; cells.forEach(c => c.classList.add('fnd')); hit.el.classList.add('done'); $('wsLeft').textContent = WS.found + '/5';
+    hit.found = true; WS.found++; const ck = 'k' + WS.words.indexOf(hit); cells.forEach(c => c.classList.add('fnd', ck)); hit.el.classList.add('done', ck); $('wsLeft').textContent = WS.found + '/5';
     noteWord(hit.w.word, true); sGoal(); wsPop(hit.w, WS.found === 5);
     setTimeout(() => speak(hit.w.word), 350); // spoken after the pop sound; iOS can drop speech started in the same instant
   } else if (!hit) { // an already found word is ignored, anything else is a mistake
