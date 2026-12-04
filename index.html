@@ -800,6 +800,38 @@ const STADIUMS = [ // [name, flag, stand colour, rarity]
   ['Parc des Princes','🇫🇷','#004170',0],['Johan Cruijff Arena','🇳🇱','#d2122e',0],
   ['Allianz Arena','🇩🇪','#dc052d',1],['Old Trafford','🇬🇧','#da291c',1],['Anfield','🇬🇧','#c8102e',1],['San Siro','🇮🇹','#c8102e',1],['Estadio Azteca','🇲🇽','#1f9d4a',1],['Estádio da Luz','🇵🇹','#e30613',1],
   ['Wembley','🇬🇧','#e8e8e8',2],['Maracanã','🇧🇷','#1fa84f',2],['Santiago Bernabéu','🇪🇸','#ffffff',2],['Camp Nou','🇪🇸','#a50044',2]];
+// ---- more collections (each unlocks after the one before it; commons first, then rare, then gold) ----
+// To add another collection: add a list like these, then one line in COLLECTIONS below. Card ids need a letter that no other collection uses.
+const STARS2 = [ // new stars: [name, flag, shirt number]; 12 common, 6 rare, 2 gold
+  ['Declan Rice','🇬🇧',41],['Gavi','🇪🇸',6],['Martin Ødegaard','🇳🇴',8],['Rafael Leão','🇵🇹',10],['Victor Osimhen','🇳🇬',9],['Federico Valverde','🇺🇾',15],
+  ['Alexis Mac Allister','🇦🇷',20],['Julián Álvarez','🇦🇷',19],['Lautaro Martínez','🇦🇷',22],['Florian Wirtz','🇩🇪',17],['Cole Palmer','🇬🇧',20],['Dušan Vlahović','🇷🇸',9],
+  ['Bruno Fernandes','🇵🇹',8],['Bernardo Silva','🇵🇹',10],['Rodrygo','🇧🇷',11],['Kvaratskhelia','🇬🇪',7],['Alphonso Davies','🇨🇦',19],['Christian Pulisic','🇺🇸',10],
+  ['Rodri','🇪🇸',16],['Phil Foden','🇬🇧',47]];
+const NATIONS = [ // [Hebrew name, flag]; 16 common, 6 rare, 2 gold
+  ['הולנד','🇳🇱'],['בלגיה','🇧🇪'],['קרואטיה','🇭🇷'],['אורוגוואי','🇺🇾'],['מקסיקו','🇲🇽'],['ארה״ב','🇺🇸'],['קנדה','🇨🇦'],['יפן','🇯🇵'],
+  ['דרום קוריאה','🇰🇷'],['מרוקו','🇲🇦'],['סנגל','🇸🇳'],['מצרים','🇪🇬'],['ישראל','🇮🇱'],['קולומביה','🇨🇴'],['דנמרק','🇩🇰'],['שווייץ','🇨🇭'],
+  ['צרפת','🇫🇷'],['גרמניה','🇩🇪'],['ספרד','🇪🇸'],['אנגליה','🇬🇧'],['איטליה','🇮🇹'],['פורטוגל','🇵🇹'],
+  ['ברזיל','🇧🇷'],['ארגנטינה','🇦🇷']];
+const KEEPERS = [ // [name, flag, number]; 10 common, 4 rare, 2 gold
+  ['Alisson','🇧🇷',1],['Ederson','🇧🇷',31],['Jan Oblak','🇸🇮',13],['Donnarumma','🇮🇹',1],['Ter Stegen','🇩🇪',1],['Mike Maignan','🇫🇷',16],['David Raya','🇪🇸',22],
+  ['André Onana','🇨🇲',24],['Keylor Navas','🇨🇷',1],['Emiliano Martínez','🇦🇷',23],
+  ['Iker Casillas','🇪🇸',1],['Oliver Kahn','🇩🇪',1],['Peter Schmeichel','🇩🇰',1],['Gianluigi Buffon','🇮🇹',1],
+  ['Lev Yashin','🇷🇺',1],['Gordon Banks','🇬🇧',1]];
+const SKILLS = [ // [Hebrew name, emoji, colour, rarity]
+  ['מסירה חכמה','🤝','#3b82f6',0],['כדרור','💨','#14b8a6',0],['בעיטה חופשית','🎯','#ef4444',0],['נגיחה','💥','#f97316',0],['תיקול נקי','🛡️','#6366f1',0],
+  ['בעיטה מרחוק','🚀','#8b5cf6',0],['קרן','🚩','#22c55e',0],['ריצה מהירה','⚡','#eab308',0],['חגיגת שער','🎉','#ec4899',0],['הצלה','🧤','#0ea5e9',0],
+  ['מנהרה','🕳️','#475569',1],['רבונה','🕺','#d946ef',1],['עקב','👣','#f43f5e',1],['סיבוב קרויף','🌀','#06b6d4',1],
+  ['בעיטת מספריים','🤸','#fbbf24',2],['שער מהחצי','🌠','#fb923c',2]];
+const TROPHIES = [ // [Hebrew name, emoji, colour, rarity]
+  ['גביע המדינה','🏆','#b0b7c0',0],['מדליית זהב','🏅','#f5c242',0],['אליפות','🥇','#f5c242',0],['שחקן העונה','🎖️','#4aa3ff',0],['קפטן הנבחרת','🎽','#ef4444',0],['מלך השערים','👑','#f5a623',0],
+  ['גביע אירופה','🏆','#3b82f6',1],['קופה אמריקה','🏆','#22c55e',1],['נעל הזהב','👟','#f5c242',1],['כפפת הזהב','🧤','#f5c242',1],
+  ['ליגת האלופות','🏆','#1e3a8a',2],['גביע העולם','🏆','#f5c242',2]];
+const LEGENDS = [ // [name, flag, number]; 12 common, 6 rare, 2 gold
+  ['David Beckham','🇬🇧',7],['Roberto Carlos','🇧🇷',6],['Francesco Totti','🇮🇹',10],['Luís Figo','🇵🇹',7],['Cafu','🇧🇷',2],['Dennis Bergkamp','🇳🇱',10],
+  ['Raúl','🇪🇸',7],['Eusébio','🇵🇹',10],['Michel Platini','🇫🇷',10],['Gerd Müller','🇩🇪',13],['George Best','🇬🇧',7],['Ferenc Puskás','🇭🇺',10],
+  ['Ronaldo Nazário','🇧🇷',9],['Thierry Henry','🇫🇷',14],['Paolo Maldini','🇮🇹',3],['Andrea Pirlo','🇮🇹',21],['Xavi','🇪🇸',6],['Zlatan Ibrahimović','🇸🇪',10],
+  ['Johan Cruyff','🇳🇱',14],['Franz Beckenbauer','🇩🇪',5]];
+const rarOf = (i, n, g, r) => i >= n - g ? 2 : i >= n - g - r ? 1 : 0; // the last g are gold, the r before them are rare
 const SKIN = ['#f6d3b3','#e8b98d','#c68b59','#8d5a3b','#f2c9a0'];
 const HAIR = ['#2b1b10','#6b3f1d','#d9a441','#c0392b','#111','#5b4bd6','#1aa5a5'];
 const COLLECTIONS = [
@@ -807,7 +839,13 @@ const COLLECTIONS = [
       rar: i >= 26 ? 2 : i >= 18 ? 1 : 0, hue: (i * 47) % 360, skin: SKIN[i % 5], hair: HAIR[(i * 3) % 7] })) },
   { id: 'europe', icon: '🌍', title: 'קבוצות אירופה', what: 'קבוצות מאירופה', cards: TEAMS_EU.map(([name, ab, c1, c2, flag, rar], i) => ({ id: 'e' + i, kind: 'team', name, ab, c1, c2, flag, rar })) },
   { id: 'israel', icon: '🇮🇱', title: 'קבוצות ישראל', what: 'קבוצות מישראל', cards: TEAMS_IL.map(([name, ab, c1, c2, flag, rar], i) => ({ id: 'i' + i, kind: 'team', name, ab, c1, c2, flag, rar })) },
-  { id: 'stadiums', icon: '🏟️', title: 'אצטדיונים', what: 'אצטדיונים', cards: STADIUMS.map(([name, flag, c1, rar], i) => ({ id: 's' + i, kind: 'stadium', name, flag, c1, rar })) }
+  { id: 'stadiums', icon: '🏟️', title: 'אצטדיונים', what: 'אצטדיונים', cards: STADIUMS.map(([name, flag, c1, rar], i) => ({ id: 's' + i, kind: 'stadium', name, flag, c1, rar })) },
+  { id: 'stars2', icon: '🌟', title: 'כוכבים חדשים', what: 'כוכבים חדשים', cards: STARS2.map(([name, flag, num], i) => ({ id: 'a' + i, kind: 'player', name, flag, num, rar: rarOf(i, 20, 2, 6), hue: (i * 53 + 20) % 360, skin: SKIN[(i + 2) % 5], hair: HAIR[(i * 5) % 7] })) },
+  { id: 'nations', icon: '🌎', title: 'נבחרות העולם', what: 'נבחרות', cards: NATIONS.map(([name, flag], i) => ({ id: 'w' + i, kind: 'nation', name, flag, rar: rarOf(i, 24, 2, 6) })) },
+  { id: 'keepers', icon: '🧤', title: 'שוערים', what: 'שוערים', cards: KEEPERS.map(([name, flag, num], i) => ({ id: 'k' + i, kind: 'keeper', name, flag, num, rar: rarOf(i, 16, 2, 4), hue: [62, 28, 285, 190, 340][i % 5], skin: SKIN[(i + 1) % 5], hair: HAIR[(i * 3 + 1) % 7] })) },
+  { id: 'skills', icon: '⚡', title: 'מהלכים וטריקים', what: 'מהלכים', cards: SKILLS.map(([name, emoji, c1, rar], i) => ({ id: 'm' + i, kind: 'skill', name, emoji, c1, flag: '⚽', rar })) },
+  { id: 'trophies', icon: '🏆', title: 'גביעים ופרסים', what: 'גביעים ופרסים', cards: TROPHIES.map(([name, emoji, c1, rar], i) => ({ id: 't' + i, kind: 'trophy', name, emoji, c1, flag: '🏆', rar })) },
+  { id: 'legends', icon: '👑', title: 'אגדות', what: 'אגדות', cards: LEGENDS.map(([name, flag, num], i) => ({ id: 'l' + i, kind: 'player', name, flag, num, rar: rarOf(i, 20, 2, 6), hue: (i * 61 + 200) % 360, skin: SKIN[(i + 3) % 5], hair: HAIR[(i * 2 + 4) % 7], retro: true })) }
 ];
 COLLECTIONS.forEach((col, ci) => col.cards.forEach(c => { c.col = ci; }));
 const CARDS = COLLECTIONS.flatMap(col => col.cards);
@@ -849,8 +887,19 @@ function cardSVG(c, owned) {
       <line x1="60" y1="80" x2="60" y2="110" stroke="#fff" stroke-width="1.5"/><circle cx="60" cy="95" r="5" fill="none" stroke="#fff" stroke-width="1.5"/>
       <path d="M16 96 Q60 138 104 96" fill="none" stroke="#0d2a1c" stroke-width="2.5" opacity=".55"/>`);
   }
-  const j = `hsl(${c.hue},70%,50%)`, j2 = `hsl(${c.hue},70%,35%)`;
-  return cardFrame(c, `<path d="M26 140 L33 96 Q60 84 87 96 L94 140Z" fill="${j}" stroke="${j2}" stroke-width="2"/>
+  if (c.kind === 'nation') { // the flag on a little pitch
+    return cardFrame(c, `<rect x="12" y="26" width="96" height="110" rx="8" fill="#2fa84f"/><g stroke="#fff" stroke-width="1.6" fill="none" opacity=".55"><rect x="18" y="32" width="84" height="98"/><line x1="18" y1="81" x2="102" y2="81"/><circle cx="60" cy="81" r="15"/></g>
+      <text x="60" y="100" text-anchor="middle" font-size="60">${c.flag}</text><text x="94" y="126" font-size="16">⚽</text>`);
+  }
+  if (c.kind === 'skill' || c.kind === 'trophy') { // a big icon on a glowing background in the card colour
+    const rays = c.kind === 'trophy' ? Array.from({ length: 10 }, (_, i) => `<path d="M60 80 L${60 + 70 * Math.cos(i * .628)} ${80 + 70 * Math.sin(i * .628)} L${60 + 70 * Math.cos(i * .628 + .2)} ${80 + 70 * Math.sin(i * .628 + .2)}Z" fill="#fff" opacity=".28"/>`).join('') : '';
+    return cardFrame(c, `<defs><radialGradient id="r${c.uid}" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${c.c1}"/><stop offset="1" stop-color="#0d2a1c"/></radialGradient><clipPath id="k${c.uid}"><rect x="12" y="26" width="96" height="110" rx="8"/></clipPath></defs>
+      <rect x="12" y="26" width="96" height="110" rx="8" fill="url(#r${c.uid})"/><g clip-path="url(#k${c.uid})">${rays}</g>
+      <text x="60" y="104" text-anchor="middle" font-size="64">${c.emoji}</text>`);
+  }
+  const j = `hsl(${c.hue},${c.kind === 'keeper' ? 85 : c.retro ? 40 : 70}%,${c.retro ? 42 : 50}%)`, j2 = `hsl(${c.hue},${c.retro ? 40 : 70}%,${c.retro ? 28 : 35}%)`;
+  const gl = c.kind === 'keeper' ? '<circle cx="22" cy="108" r="12" fill="#f2f2f2" stroke="#333" stroke-width="2"/><circle cx="98" cy="108" r="12" fill="#f2f2f2" stroke="#333" stroke-width="2"/>' : ''; // keepers: big gloves
+  return cardFrame(c, `${gl}<path d="M26 140 L33 96 Q60 84 87 96 L94 140Z" fill="${j}" stroke="${j2}" stroke-width="2"/>
   <path d="M50 90 Q60 100 70 90" fill="none" stroke="${j2}" stroke-width="3"/>
   <text x="60" y="124" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Fredoka,sans-serif">${c.num}</text>
   <rect x="52" y="76" width="16" height="16" rx="6" fill="${c.skin}"/>
