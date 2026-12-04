@@ -817,11 +817,6 @@ const KEEPERS = [ // [name, flag, number]; 10 common, 4 rare, 2 gold
   ['André Onana','🇨🇲',24],['Keylor Navas','🇨🇷',1],['Emiliano Martínez','🇦🇷',23],
   ['Iker Casillas','🇪🇸',1],['Oliver Kahn','🇩🇪',1],['Peter Schmeichel','🇩🇰',1],['Gianluigi Buffon','🇮🇹',1],
   ['Lev Yashin','🇷🇺',1],['Gordon Banks','🇬🇧',1]];
-const SKILLS = [ // [Hebrew name, emoji, colour, rarity]
-  ['מסירה חכמה','🤝','#3b82f6',0],['כדרור','💨','#14b8a6',0],['בעיטה חופשית','🎯','#ef4444',0],['נגיחה','💥','#f97316',0],['תיקול נקי','🛡️','#6366f1',0],
-  ['בעיטה מרחוק','🚀','#8b5cf6',0],['קרן','🚩','#22c55e',0],['ריצה מהירה','⚡','#eab308',0],['חגיגת שער','🎉','#ec4899',0],['הצלה','🧤','#0ea5e9',0],
-  ['מנהרה','🕳️','#475569',1],['רבונה','🕺','#d946ef',1],['עקב','👣','#f43f5e',1],['סיבוב קרויף','🌀','#06b6d4',1],
-  ['בעיטת מספריים','🤸','#fbbf24',2],['שער מהחצי','🌠','#fb923c',2]];
 const TROPHIES = [ // [Hebrew name, emoji, colour, rarity]
   ['גביע המדינה','🏆','#b0b7c0',0],['מדליית זהב','🏅','#f5c242',0],['אליפות','🥇','#f5c242',0],['שחקן העונה','🎖️','#4aa3ff',0],['קפטן הנבחרת','🎽','#ef4444',0],['מלך השערים','👑','#f5a623',0],
   ['גביע אירופה','🏆','#3b82f6',1],['קופה אמריקה','🏆','#22c55e',1],['נעל הזהב','👟','#f5c242',1],['כפפת הזהב','🧤','#f5c242',1],
@@ -843,7 +838,6 @@ const COLLECTIONS = [
   { id: 'stars2', icon: '🌟', title: 'כוכבים חדשים', what: 'כוכבים חדשים', cards: STARS2.map(([name, flag, num], i) => ({ id: 'a' + i, kind: 'player', name, flag, num, rar: rarOf(i, 20, 2, 6), hue: (i * 53 + 20) % 360, skin: SKIN[(i + 2) % 5], hair: HAIR[(i * 5) % 7] })) },
   { id: 'nations', icon: '🌎', title: 'נבחרות העולם', what: 'נבחרות', cards: NATIONS.map(([name, flag], i) => ({ id: 'w' + i, kind: 'nation', name, flag, rar: rarOf(i, 24, 2, 6) })) },
   { id: 'keepers', icon: '🧤', title: 'שוערים', what: 'שוערים', cards: KEEPERS.map(([name, flag, num], i) => ({ id: 'k' + i, kind: 'keeper', name, flag, num, rar: rarOf(i, 16, 2, 4), hue: [62, 28, 285, 190, 340][i % 5], skin: SKIN[(i + 1) % 5], hair: HAIR[(i * 3 + 1) % 7] })) },
-  { id: 'skills', icon: '⚡', title: 'מהלכים וטריקים', what: 'מהלכים', cards: SKILLS.map(([name, emoji, c1, rar], i) => ({ id: 'm' + i, kind: 'skill', name, emoji, c1, flag: '⚽', rar })) },
   { id: 'trophies', icon: '🏆', title: 'גביעים ופרסים', what: 'גביעים ופרסים', cards: TROPHIES.map(([name, emoji, c1, rar], i) => ({ id: 't' + i, kind: 'trophy', name, emoji, c1, flag: '🏆', rar })) },
   { id: 'legends', icon: '👑', title: 'אגדות', what: 'אגדות', cards: LEGENDS.map(([name, flag, num], i) => ({ id: 'l' + i, kind: 'player', name, flag, num, rar: rarOf(i, 20, 2, 6), hue: (i * 61 + 200) % 360, skin: SKIN[(i + 3) % 5], hair: HAIR[(i * 2 + 4) % 7], retro: true })) }
 ];
@@ -891,7 +885,7 @@ function cardSVG(c, owned) {
     return cardFrame(c, `<rect x="12" y="26" width="96" height="110" rx="8" fill="#2fa84f"/><g stroke="#fff" stroke-width="1.6" fill="none" opacity=".55"><rect x="18" y="32" width="84" height="98"/><line x1="18" y1="81" x2="102" y2="81"/><circle cx="60" cy="81" r="15"/></g>
       <text x="60" y="100" text-anchor="middle" font-size="60">${c.flag}</text><text x="94" y="126" font-size="16">⚽</text>`);
   }
-  if (c.kind === 'skill' || c.kind === 'trophy') { // a big icon on a glowing background in the card colour
+  if (c.kind === 'trophy') { // a big icon on a glowing background in the card colour
     const rays = c.kind === 'trophy' ? Array.from({ length: 10 }, (_, i) => `<path d="M60 80 L${60 + 70 * Math.cos(i * .628)} ${80 + 70 * Math.sin(i * .628)} L${60 + 70 * Math.cos(i * .628 + .2)} ${80 + 70 * Math.sin(i * .628 + .2)}Z" fill="#fff" opacity=".28"/>`).join('') : '';
     return cardFrame(c, `<defs><radialGradient id="r${c.uid}" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="${c.c1}"/><stop offset="1" stop-color="#0d2a1c"/></radialGradient><clipPath id="k${c.uid}"><rect x="12" y="26" width="96" height="110" rx="8"/></clipPath></defs>
       <rect x="12" y="26" width="96" height="110" rx="8" fill="url(#r${c.uid})"/><g clip-path="url(#k${c.uid})">${rays}</g>
