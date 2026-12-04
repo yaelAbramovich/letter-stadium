@@ -167,8 +167,13 @@ h2{margin:10px 0;font-size:22px}
 .fcard .fw{font-family:'Fredoka',sans-serif;font-weight:700;font-size:56px;line-height:1.1;direction:ltr;word-break:break-word}
 .fcard .fe{font-size:110px;line-height:1}.fcard img{max-height:180px;max-width:100%;border-radius:16px;object-fit:contain}
 .fcard .fh{font-size:17px;font-weight:700;opacity:.8}
-.fmarks{display:flex;gap:14px;margin-top:14px;flex-shrink:0}
-.fmarks .btn{margin:0;font-size:46px;padding:12px;flex:1;width:auto;min-width:0}
+.fmarks .btn small{display:block;font-family:'Heebo',sans-serif;font-size:13px;font-weight:800;margin-top:2px}
+.fstats{background:rgba(0,0,0,.3);border-radius:18px;padding:12px;margin:8px 0;text-align:center}.fsrow{display:flex;gap:8px}.fsc{flex:1;border-radius:14px;padding:8px 2px;color:#fff}.fsc b{display:block;font-family:'Fredoka',sans-serif;font-size:34px;line-height:1}.fsc span{font-size:13px;font-weight:800}
+.fsc.ok{background:#22b455}.fsc.al{background:#e8920c}.fsc.no{background:#d93a3a}
+.fsbar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 6px;background:rgba(255,255,255,.15)}.fsbar i{display:block}.fsbar .k0{background:#22b455}.fsbar .k1{background:#e8920c}.fsbar .k2{background:#d93a3a}
+.fspct{font-weight:900;font-size:18px}.fsprac{font-size:14px;margin-top:6px;opacity:.95;direction:ltr;unicode-bidi:plaintext}
+.fmarks{display:flex;gap:10px;margin-top:14px;flex-shrink:0}
+.fmarks .btn{margin:0;font-size:38px;padding:10px 4px;flex:1;width:auto;min-width:0}
 .fmarks .btn.red{background:var(--red);color:#fff;box-shadow:0 6px 0 #a02020}
 .fmarks[hidden]{display:none}
 /* vocabulary */
@@ -269,7 +274,7 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
 #hnav button{flex:1;padding:8px 2px 7px;font-size:12px;font-weight:800;color:#9fb3a6;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;font-family:inherit}
 #hnav button span{font-size:24px;line-height:1.1;filter:grayscale(.8) brightness(.9)}#hnav small{position:absolute;top:3px;left:calc(50% + 10px);background:#d4af37;color:#1a1405;border-radius:9px;padding:0 5px;font-size:10px;font-weight:900;line-height:16px}#hnav small:empty{display:none}
 #hnav button.on{color:#f2cf5b}#hnav button.on span{filter:none}#hnav button.on::before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:#f2cf5b}
-.jmapw{position:relative;width:100%;aspect-ratio:360/1400;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.12);direction:ltr}
+.jmapw{position:relative;width:100%;aspect-ratio:360/1520;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.12);direction:ltr}
 .jmapw>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mn{position:absolute;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 7px 12px rgba(0,0,0,.5)}
 .mn>svg:first-child{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -307,8 +312,23 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
 @keyframes ballBob{50%{transform:translate(-50%,calc(-50% - 8px))}}@keyframes giftBob{50%{transform:translate(-50%,calc(-50% - 6px))}}
 .mn .mring{position:absolute;left:-13px;top:-13px;width:calc(100% + 26px);height:calc(100% + 26px);pointer-events:none;overflow:visible;filter:drop-shadow(0 0 6px rgba(242,207,91,.55))}.mn.cur.prog{animation:none;box-shadow:0 7px 12px rgba(0,0,0,.5)}
 .clock{display:none!important}
-.jdone{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(4,12,8,.86);cursor:pointer}.jdone.on{display:flex}
-.jdbox{text-align:center;padding:20px;max-width:340px}.jdbox h1{margin:6px 0 4px;font-size:30px}.jdbox p{margin:0 0 10px;opacity:.85}.jdstars{font-size:46px;letter-spacing:6px;color:#f2cf5b;text-shadow:0 3px 0 #7a5c15;animation:goalIn .5s cubic-bezier(.2,1.2,.4,1) both}.jdbox .pop svg{width:150px;height:auto}
+.kick{position:fixed;inset:0;z-index:80;display:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#33503f 0,#10301d 45%,#07140c 100%);touch-action:manipulation}.kick.on{display:block}
+.kstand{position:absolute;left:0;right:0;top:0;height:11%;background:repeating-linear-gradient(90deg,#8c2f39 0 9px,#c7b26a 9px 18px,#aab4bb 18px 27px,#35507a 27px 36px);opacity:.55;filter:blur(1px)}
+.ktitle{position:absolute;left:0;right:0;top:calc(var(--sat) + 5%);margin:0;text-align:center;font-size:26px;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.kgoal{position:absolute;left:4%;right:4%;top:20%;aspect-ratio:2/1;border:9px solid #f4f4f4;border-bottom:0;border-radius:6px 6px 0 0;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 10px 40px rgba(0,0,0,.5);touch-action:manipulation;cursor:crosshair}
+.knet{position:absolute;inset:0;background:rgba(0,0,0,.28);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.22) 0 1.5px,transparent 1.5px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 1.5px,transparent 1.5px 14px);pointer-events:none}
+.kgoal.scored .knet{animation:netFlash .5s ease-in-out 4}
+.kkp{position:absolute;left:50%;bottom:0;width:31%;transform:translateX(-50%);transition:left .35s ease-out,bottom .35s ease-out,transform .35s ease-out;pointer-events:none}
+.kki{animation:kkSway 1.5s ease-in-out infinite alternate}.kkp.dive .kki{animation-play-state:paused}.kkp svg{width:100%;display:block;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+@keyframes kkSway{from{transform:translateX(-95%)}to{transform:translateX(95%)}}
+.kaim{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #f2cf5b;border-radius:50%;box-shadow:0 0 12px #f2cf5b;pointer-events:none;animation:kaimIn .25s ease-out}
+@keyframes kaimIn{from{transform:scale(2.2);opacity:0}}
+.kgrass{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#1c5a30,#0f3a1e);border-top:3px solid rgba(255,255,255,.35)}
+.kball{position:absolute;left:calc(50% - 46px);bottom:6%;width:92px;height:92px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.6));z-index:3;pointer-events:none}.kball svg{width:100%;height:100%;display:block}
+.kmsg{position:absolute;left:0;right:0;bottom:calc(var(--sab) + 24%);margin:0;text-align:center;font-weight:900;font-size:19px;text-shadow:0 2px 5px rgba(0,0,0,.7);padding:0 16px;z-index:3}
+.kgoalbanner{position:absolute;left:0;right:0;top:44%;z-index:6;text-align:center;font-family:'Fredoka',sans-serif;font-weight:700;font-size:58px;letter-spacing:2px;color:#fff;background:linear-gradient(90deg,transparent,rgba(6,12,9,.92) 15%,rgba(6,12,9,.92) 85%,transparent);border-top:3px solid #d4af37;border-bottom:3px solid #d4af37;padding:6px 0;animation:goalIn .5s cubic-bezier(.2,1.2,.4,1) both;direction:rtl}
+.jdone{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;background:rgba(4,12,8,.95);cursor:pointer;overflow-y:auto}.jdone.on{display:flex}
+.jdbox{text-align:center;padding:20px;max-width:340px;margin:auto}.jdbox h1{margin:6px 0 4px;font-size:30px}.jdbox p{margin:0 0 10px;opacity:.85}.jdstars{font-size:46px;letter-spacing:6px;color:#f2cf5b;text-shadow:0 3px 0 #7a5c15;animation:goalIn .5s cubic-bezier(.2,1.2,.4,1) both}.jdbox .pop svg{width:150px;height:auto}
 .cabinet{background:rgba(0,0,0,.25);border-radius:16px;padding:8px 12px;margin:0 0 8px;text-align:center;flex-shrink:0}
 .cabinet b{display:block;font-size:15px;margin-bottom:4px}.cabinet .shelf{font-size:30px;letter-spacing:4px;min-height:38px;border-bottom:5px solid #8d5a3b}
 .cabinet .shelf i{font-style:normal;opacity:.3}
@@ -370,6 +390,15 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
   <button class="parent-link" id="toParents" data-t="games">⚙️ אזור הורים</button>
 </section>
 <div class="jdone" id="jdone"></div>
+<div class="kick" id="kick">
+  <div class="kstand"></div>
+  <h2 class="ktitle">הבעיטה הגדולה!</h2>
+  <div class="kgoal" id="kGoal"><div class="knet"></div><div class="kkp" id="kKp"></div><div class="kaim" id="kAim" hidden></div></div>
+  <div class="kgoalbanner" id="kGoalBanner" hidden>גוווול!</div>
+  <p class="kmsg" id="kMsg"></p>
+  <div class="kgrass"></div>
+  <div class="kball" id="kBall"></div>
+</div>
 <nav id="hnav"><button data-tab="map"><span>🗺️</span>מפה</button><button data-tab="games"><span>🎮</span>משחקים</button><button id="navCards"><span>⭐</span>קלפים <small id="navCardsN"></small></button><button id="navBook"><span>📖</span>ספר האותיות</button></nav>
 
 <!-- PLAYERS -->
@@ -508,8 +537,9 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
   </div>
   <button class="fcard" id="fcCard"></button>
   <div class="fmarks" id="fcMarks" hidden>
-    <button class="btn red" id="fcNo" aria-label="לא ידעתי">✗</button>
-    <button class="btn green" id="fcYes" aria-label="ידעתי">✓</button>
+    <button class="btn red" id="fcNo" aria-label="לא ידעתי">✗<small>לא ידעתי</small></button>
+    <button class="btn" id="fcAlmost" aria-label="כמעט ידעתי" style="background:#ffb340;color:#3a2400;box-shadow:0 6px 0 #c47f10">🤏<small>כמעט ידעתי</small></button>
+    <button class="btn green" id="fcYes" aria-label="ידעתי">✓<small>ידעתי</small></button>
   </div>
 </section>
 
@@ -519,6 +549,7 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
   <h1 id="resTitle"></h1>
   <p class="sub" id="resText"></p>
   <div id="resWho"></div>
+  <div id="resExtra"></div>
   <div class="stat" id="resStat" style="margin:0 0 6px"><b id="resTime">0.0s</b><span id="resLbl">הזמן שלכם</span></div>
   <div class="rec" id="resRec"></div>
   <button class="say" id="resSay" hidden></button>
@@ -607,7 +638,7 @@ body.onhome #hnav{display:flex}body.onhome #home{padding-bottom:calc(var(--sab) 
     <h2>מילים</h2>
     <div class="row">
       <input type="text" id="wInput" placeholder="word (English)" maxlength="20" autocapitalize="none" autocomplete="off" spellcheck="false">
-      <input type="text" id="wEmoji" placeholder="🙂" maxlength="4" style="max-width:70px;text-align:center">
+      <input type="text" id="wEmoji" placeholder="🙂 (לא חובה)" maxlength="4" style="max-width:110px;text-align:center">
     </div>
     <div class="row" style="margin-top:8px"><input type="text" id="wHe" placeholder="תרגום בעברית" maxlength="24" autocomplete="off" style="direction:rtl"></div>
     <div class="row" style="margin-top:8px;align-items:center">
@@ -956,11 +987,21 @@ function sanitize(d){
     if (isObj(d.focus.words)) for (const k of Object.keys(d.focus.words).slice(0, 400)) if (/^[a-z][a-z '\-]{0,19}$/.test(k) && d.focus.words[k]) focus.words[k] = true;
     if (isObj(d.focus.letters)) for (const k of Object.keys(d.focus.letters).slice(0, 26)) if (/^[A-Z]$/.test(k) && d.focus.letters[k]) focus.letters[k] = true;
   }
-  let journey = null; // the game map: flashcards, 7 games, flashcards
-  if (isObj(d.journey) && Array.isArray(d.journey.order) && d.journey.order.length === 7 && new Set(d.journey.order).size === 7 && d.journey.order.every(g => JOURNEY_GAMES.includes(g)))
-    journey = { order: d.journey.order.slice(), step: Math.min(9, num(d.journey.step)), pz: Array.isArray(d.journey.pz) ? d.journey.pz.filter(id => CARDS.some(c => c.id === id)).slice(0, 3) : null, prog: null };
+  let journey = null; // the game map: flashcards, 8 games, flashcards
+  if (isObj(d.journey) && Array.isArray(d.journey.order)) {
+    let order = d.journey.order.slice(), step = Math.min(JN, num(d.journey.step)), prog = true;
+    if (order.length === 7 && order.includes('catch') && new Set(order).size === 7 && order.every(g => g === 'catch' || JOURNEY_GAMES.includes(g))) { // old journey: the one ball-catching game becomes the capital-letters one, the small-letters one is added later on the way
+      order = order.map(g => g === 'catch' ? 'catchU' : g); const u = order.indexOf('catchU') + 1; // its step
+      const ts = []; for (let t = step < 8 ? step + 1 : 1; t <= 8; t++) ts.push(t); // where the new game may go (steps 1..8 of the new journey)
+      let best = ts.filter(t => Math.abs(t - (t <= u ? u + 1 : u)) >= 3); if (!best.length) best = ts.slice(-1);
+      const t = best[Math.random() * best.length | 0]; order.splice(t - 1, 0, 'catchL'); if (step >= 8) { step++; } prog = step === num(d.journey.step);
+    }
+    if (order.length === 8 && new Set(order).size === 8 && order.every(g => JOURNEY_GAMES.includes(g)))
+      journey = { order, step, pz: Array.isArray(d.journey.pz) ? d.journey.pz.filter(id => CARDS.some(c => c.id === id)).slice(0, 3) : null, prog: null };
+    if (journey && !prog) d.journey.prog = null;
+  }
   if (journey) { journey.got = {}; if (isObj(d.journey.got)) [0, 3, 6].forEach(k => { const id = d.journey.got[k]; if (CARDS.some(c => c.id === id)) journey.got[k] = id; }); } // which card each gift on the map gave
-  if (journey && isObj(d.journey.prog) && num(d.journey.prog.step) === journey.step && journey.step < 9 && isObj(d.journey.prog.snap)) journey.prog = { step: journey.step, p: Math.max(0, Math.min(1, +d.journey.prog.p || 0)), snap: d.journey.prog.snap };
+  if (journey && isObj(d.journey.prog) && num(d.journey.prog.step) === journey.step && journey.step < JN && isObj(d.journey.prog.snap)) journey.prog = { step: journey.step, p: Math.max(0, Math.min(1, +d.journey.prog.p || 0)), snap: d.journey.prog.snap };
   const trophies = (Array.isArray(d.trophies) ? d.trophies : []).filter(isObj).slice(-200).map(t => ({ t: num(t.t), name: String(t.name || '').slice(0, 14) }));
   return { ver: num(d.ver), letters, words, cards, players, me, letterInfo, wstats, rounds, pbs, guesses, quest, qlog, groups, activeGroup, focus, journey, trophies,
     records: { goals: num(r.goals), bestScore: num(r.bestScore), bestStreak: num(r.bestStreak), matches: num(r.matches), times, scores, by } };
@@ -1108,6 +1149,8 @@ const GAMES = [
   { id: 'maze', icon: '🧩', title: 'מבוך אותיות', desc: 'מובילים את הכדור לשער, רק דרך האות הנכונה. צעד אחד לא נכון וחוזרים להתחלה!', rec: 'time' },
   { id: 'hunt', icon: '🔎', title: 'ציד האות', desc: 'מוצאים את כל האותיות והמילים שמתחילות באות המבוקשת.', rec: 'time' },
   { id: 'catch', icon: '🧤', title: 'תופסים כדורים', desc: 'מזיזים את הכפפה ותופסים רק את האות שנשמעת.', rec: 'time' },
+  { id: 'catchU', icon: '🧤', title: 'תופסים כדורים – אותיות גדולות', desc: 'מזיזים את הכפפה ותופסים רק את האות שנשמעת. כל האותיות גדולות: A B C.', rec: 'time' },
+  { id: 'catchL', icon: '🧤', title: 'תופסים כדורים – אותיות קטנות', desc: 'מזיזים את הכפפה ותופסים רק את האות שנשמעת. כל האותיות קטנות: a b c.', rec: 'time' },
   { id: 'catchw', icon: '📸', title: 'תופסים תמונות', desc: 'שומעים מילה באנגלית ותופסים את התמונה שלה כשהיא נופלת. אין צורך לקרוא!', rec: 'time' },
   { id: 'wmem', icon: '🃏', title: 'זוגות תמונה ומילה', desc: 'הופכים קלפים ומוצאים זוגות: תמונה והמילה שלה באנגלית. המילה נשמעת כשהופכים!', rec: 'time' },
   { id: 'whunt', icon: '🔍', title: 'ציד התמונות', desc: 'שומעים מילה ומוצאים את התמונה שלה ברשת של תמונות. 6 מילים, כמה שיותר מהר.', rec: 'time' },
@@ -1124,7 +1167,7 @@ function recLine(g){
   return `${lbl}: ${g.rec === 'score' ? v + ' שערים' : fmt(v)}`;
 }
 // Only these games are shown, in this order. The other games (fast, maze, whunt, words, vocab) stay in GAMES and in the code: add an id here to bring one back.
-const VISIBLE_GAMES = ['penalty', 'memory', 'hunt', 'catch', 'catchw', 'wmem', 'wsearch', 'flash'];
+const VISIBLE_GAMES = ['penalty', 'memory', 'hunt', 'catchU', 'catchL', 'catchw', 'wmem', 'wsearch', 'flash'];
 // The card challenges (3 challenges / practice / bonus) are switched off for now; the journey map replaces them. Set to true to bring them back.
 const QUESTS_ENABLED = false;
 function refreshHome(){
@@ -1150,7 +1193,7 @@ function renderCount(){
 function startGame(mode, snap, fromMap){
   ensureAudio(); lastMode = mode; if (!fromMap) journeyRun = null;
   if (state.letters.length < 2) { toast('יש לבחור לפחות 2 אותיות באזור ההורים'); return; }
-  if (mode === 'catch') startCatch('letter', snap); else if (mode === 'catchw') startCatch('word', snap); else if (mode === 'wmem') startWMem(snap); else if (mode === 'whunt') startWHunt(); else if (mode === 'wsearch') startWSearch(snap); else if (mode === 'memory') startMemory(snap); else if (mode === 'hunt') startHunt(snap); else if (mode === 'maze') startMaze(); else if (mode === 'flash') startFlash(); else startQuiz(mode, snap);
+  if (mode === 'catch') startCatch('letter', snap); else if (mode === 'catchU') startCatch('letter', snap, 'U'); else if (mode === 'catchL') startCatch('letter', snap, 'L'); else if (mode === 'catchw') startCatch('word', snap); else if (mode === 'wmem') startWMem(snap); else if (mode === 'whunt') startWHunt(); else if (mode === 'wsearch') startWSearch(snap); else if (mode === 'memory') startMemory(snap); else if (mode === 'hunt') startHunt(snap); else if (mode === 'maze') startMaze(); else if (mode === 'flash') startFlash(); else startQuiz(mode, snap);
 }
 
 /* ---------- result + card rewards ---------- */
@@ -1263,12 +1306,15 @@ function renderQuest(){
   setTimeout(() => { if (slides[start]) slides[start].scrollIntoView({ inline: 'center', block: 'nearest' }); mark(); }, 0);
 }
 /* ---------- the journey map: flashcards -> 7 games (random order) -> flashcards -> big prize ---------- */
-const JOURNEY_GAMES = ['penalty', 'memory', 'hunt', 'catch', 'catchw', 'wmem', 'wsearch'];
-const JREWARD = { 0: 'card', 3: 'card', 6: 'card', 8: 'prize' }; // after finishing this step (a card after the first flashcards, after games 3 and 6, the big prize at the end)
+const JOURNEY_GAMES = ['penalty', 'memory', 'hunt', 'catchU', 'catchL', 'catchw', 'wmem', 'wsearch'];
+const JN = 10; // stops on the map: flashcards, 8 games, flashcards
+const JREWARD = { 0: 'card', 3: 'card', 6: 'card', 9: 'prize' }; // after finishing this step (a card after the first flashcards, after games 3 and 6, the big prize at the end)
 const TROPHY_ICONS = ['🥉', '🥈', '🥇', '🏆', '🌟', '👑'];
 const jSteps = (j) => ['flash', ...j.order, 'flash'];
+// the two ball-catching games (capital letters / small letters) are never next to each other: at least 3 stops apart
+function newJourneyOrder(){ let o; for (let t = 0; t < 300; t++) { o = shuffle(JOURNEY_GAMES); if (Math.abs(o.indexOf('catchU') - o.indexOf('catchL')) >= 3) return o; } return o; }
 function ensureJourney(){
-  if (!state.journey) state.journey = { order: shuffle(JOURNEY_GAMES), step: 0 };
+  if (!state.journey) state.journey = { order: newJourneyOrder(), step: 0 };
   return state.journey;
 }
 // The next card of the current collection (cards come in order, common first). kind 'rare' prefers a rare or gold one.
@@ -1283,7 +1329,7 @@ function grantCard(kind){
 let journeyRun = null; // { step } while a game started from the map is being played
 function journeyAdvance(finished){
   const j = ensureJourney(), steps = jSteps(j);
-  if (!journeyRun || journeyRun.step !== j.step || j.step >= 9) return { card: null, msg: '', prize: false, counted: false };
+  if (!journeyRun || journeyRun.step !== j.step || j.step >= JN) return { card: null, msg: '', prize: false, counted: false };
   if (finished === false) { j.prog = null; return { card: null, msg: '🗺️ כדי להמשיך במסלול צריך לסיים את המשחק עד הסוף. נסו שוב!', prize: false, counted: false }; }
   const done = j.step; j.step++; j.prog = null;
   const rw = JREWARD[done], card = rw === 'card' ? grantCard('next') : null;
@@ -1296,37 +1342,39 @@ function startJourneyStop(){ homeTab = 'map';
   if (g === 'flash') { lastMode = 'flash'; startFlashSet('all'); } else startGame(g, j.prog && j.prog.step === j.step ? j.prog.snap : null, true);
 }
 // Leaving a map game half way keeps a checkpoint (and a progress ring on the map). The word flashcards never keep one: they start again.
-const JSCREEN = { penalty: 'play', catch: 'catch', catchw: 'catch', memory: 'memory', hunt: 'hunt', wmem: 'wmem', wsearch: 'wsearch' };
+const JSCREEN = { penalty: 'play', catch: 'catch', catchU: 'catch', catchL: 'catch', catchw: 'catch', memory: 'memory', hunt: 'hunt', wmem: 'wmem', wsearch: 'wsearch' };
 function jSnap(g){
   if (g === 'penalty' && G && !G.over) return { p: G.i / G.rounds, snap: { i: G.i, goals: G.goals, miss: G.miss, streak: G.streak, bestStreak: G.bestStreak, gcount: G.gcount, rounds: G.rounds } };
   if (g === 'memory' && M) return { p: M.matched / M.pairs, snap: { cards: M.cards.map(c => ({ l: c.l, t: c.t, d: !!c.done })), moves: M.moves } };
   if (g === 'wmem' && WM) return { p: WM.matched / WM.pairs, snap: { cards: WM.cards.map(c => ({ k: wkey(c.w), pic: c.pic, d: !!c.done })), moves: WM.moves } };
   if (g === 'hunt' && H) return { p: H.found / H.total, snap: { T: H.T, mist: H.mist, tiles: H.tiles.map(t => ({ ok: t.ok, t: t.t, wk: t.word ? wkey(t.word) : '', g: !!t.good })) } };
-  if ((g === 'catch' || g === 'catchw') && C && C.run) return { p: C.score / C.goal, snap: { score: C.score, lives: C.lives, goal: C.goal } };
+  if (['catch', 'catchU', 'catchL', 'catchw'].includes(g) && C && C.run) return { p: C.score / C.goal, snap: { score: C.score, lives: C.lives, goal: C.goal } };
   if (g === 'wsearch' && WS) return { p: WS.found / 5, snap: { grid: WS.grid, mist: WS.mist, words: WS.words.map(x => ({ k: wkey(x.w), found: x.found, spot: x.spot })) } };
   return null;
 }
 function journeySave(){
-  const j = state.journey; if (!journeyRun || !j || j.step !== journeyRun.step || j.step >= 9) return;
+  const j = state.journey; if (!journeyRun || !j || j.step !== journeyRun.step || j.step >= JN) return;
   const g = jSteps(j)[j.step], scr = document.querySelector('.screen.on'); if (!JSCREEN[g] || !scr || scr.id !== JSCREEN[g]) return;
   const s = jSnap(g); if (s && s.p > 0) { j.prog = { step: j.step, p: Math.min(1, s.p), snap: s.snap }; save(); }
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) journeySave(); });
 // Finishing a map game: a short celebration, then straight back to the map (the shirt hops to the next stop; after the last stop the final shot follows by itself).
-function journeyFinishStop(jr, card){
+function journeyFinishStop(jr, card, extra){
   save(); const o = $('jdone'); o.textContent = ''; const box = mk('div', 'jdbox');
-  box.append(mk('div', 'jdstars', '★★★'), mk('h1', '', jr.prize ? 'סיימתם את כל המסלול!' : `שלב ${jr.step + 1} הושלם!`), mk('p', '', jr.prize ? 'עכשיו הבעיטה הגדולה לשער...' : 'חוזרים למפה...'));
+  box.append(mk('div', 'jdstars', '★★★'), mk('h1', '', jr.prize ? 'סיימתם את כל המסלול!' : `שלב ${jr.step + 1} הושלם!`), mk('p', '', jr.prize ? 'עכשיו הבעיטה הגדולה לשער...' : extra ? 'ככה הלך לכם:' : 'חוזרים למפה...'));
   if (card) { const d = mk('div', 'pop'); d.innerHTML = cardSVG(card, true); box.append(d, mk('div', 'rec', 'זכיתם בקלף: ' + card.name + '!')); }
+  if (extra) box.insertBefore(extra, box.querySelector('p').nextSibling); // e.g. the flashcards statistics
   o.appendChild(box); o.classList.add('on'); confetti(); sGoal();
   let closed = false, t = 0;
   const close = () => { if (closed) return; closed = true; clearTimeout(t); o.classList.remove('on'); goHome();
     if (card && card.completes != null) setTimeout(() => megaCelebrate(card.completes), 700);
-    if (jr.prize) setTimeout(() => { if ($('home').classList.contains('on') && ensureJourney().step >= 9) scoreFinalGoal(); }, 2800); };
-  t = setTimeout(close, card ? 4200 : 2500); o.onclick = close;
+    if (jr.prize) setTimeout(() => { if ($('home').classList.contains('on') && ensureJourney().step >= JN) openKick(); }, 2800); };
+  if (extra) { const go = mk('button', 'btn green', 'המשך למפה ▶'); go.onclick = (e) => { e.stopPropagation(); close(); }; box.appendChild(go); o.onclick = null; } // with statistics he reads first, then continues
+  else { t = setTimeout(close, card ? 4200 : 2500); o.onclick = close; }
 }
 // ---- the map: a route drawn on a soccer pitch (viewBox 360 x 1400): kick-off at the bottom, the goal with a goalkeeper at the top ----
-const MW = 360, MH = 1400, JPTS = [[180, 1285], [270, 1166], [92, 1046], [264, 927], [90, 808], [268, 688], [96, 569], [262, 450], [92, 330]], JGOAL = [180, 298], JBALL = [180, 222], JKEEP = [180, 112];
-const jPos = (i) => i >= 9 ? JGOAL : JPTS[i];
+const MW = 360, MH = 1520, JPTS = [[180, 1405], [270, 1286], [92, 1166], [264, 1047], [90, 928], [268, 809], [96, 690], [262, 570], [92, 451], [268, 330]], JGOAL = [180, 298], JBALL = [180, 222], JKEEP = [180, 112];
+const jPos = (i) => i >= JN ? JGOAL : JPTS[i];
 function mapPathPts(){ // the route as smooth curves (Catmull-Rom)
   const P = [[180, 1400], ...JPTS, JGOAL], pt = (i) => P[Math.max(0, Math.min(P.length - 1, i))]; let d = `M${P[0][0]} ${P[0][1]}`;
   for (let i = 0; i < P.length - 1; i++) {
@@ -1351,18 +1399,18 @@ function mapSVG(){
     + Array.from({ length: 62 }, (_, i) => `<circle cx="${6 + (i % 31) * 11.6}" cy="${6 + Math.floor(i / 31) * 11}" r="3.2" fill="${['#8c2f39', '#c7b26a', '#aab4bb', '#35507a', '#d9d9d9'][(i * 7 + (i >> 2)) % 5]}" opacity=".85"/>`).join('')
     + `<rect y="26" width="${MW}" height="6" fill="#0a0f0c"/><rect y="28" width="${MW}" height="3" fill="#d4af37" opacity=".7"/>`;
   // pitch lines
-  o += `<g fill="none" stroke="#eef5ee" stroke-width="3" stroke-linecap="round" opacity=".85"><rect x="8" y="80" width="344" height="1312"/><line x1="8" y1="736" x2="352" y2="736"/><circle cx="180" cy="736" r="70"/>`
+  o += `<g fill="none" stroke="#eef5ee" stroke-width="3" stroke-linecap="round" opacity=".85"><rect x="8" y="80" width="344" height="${MH - 88}"/><line x1="8" y1="${MH / 2 + 40}" x2="352" y2="${MH / 2 + 40}"/><circle cx="180" cy="${MH / 2 + 40}" r="70"/>`
     + `<rect x="60" y="80" width="240" height="190"/><rect x="125" y="80" width="110" height="60"/><path d="M137 270 A70 70 0 0 0 223 270"/>`
-    + `<rect x="60" y="1202" width="240" height="190"/><rect x="125" y="1332" width="110" height="60"/><path d="M137 1202 A70 70 0 0 1 223 1202"/>`
-    + `<path d="M8 94 A14 14 0 0 0 22 80"/><path d="M338 80 A14 14 0 0 0 352 94"/><path d="M22 1392 A14 14 0 0 0 8 1378"/><path d="M352 1378 A14 14 0 0 0 338 1392"/></g>`
-    + `<circle cx="180" cy="736" r="4.5" fill="#eef5ee" opacity=".85"/><circle cx="180" cy="${JBALL[1] - 8}" r="4" fill="#eef5ee" opacity=".85"/>`;
+    + `<rect x="60" y="${MH - 198}" width="240" height="190"/><rect x="125" y="${MH - 68}" width="110" height="60"/><path d="M137 ${MH - 198} A70 70 0 0 1 223 ${MH - 198}"/>`
+    + `<path d="M8 94 A14 14 0 0 0 22 80"/><path d="M338 80 A14 14 0 0 0 352 94"/><path d="M22 ${MH - 8} A14 14 0 0 0 8 ${MH - 22}"/><path d="M352 ${MH - 22} A14 14 0 0 0 338 ${MH - 8}"/></g>`
+    + `<circle cx="180" cy="${MH / 2 + 40}" r="4.5" fill="#eef5ee" opacity=".85"/><circle cx="180" cy="${JBALL[1] - 8}" r="4" fill="#eef5ee" opacity=".85"/>`;
   // the goal: posts, crossbar and net
   o += `<rect x="120" y="32" width="120" height="48" fill="#000" opacity=".35"/><g stroke="#fff" stroke-width="1" opacity=".5">` + Array.from({ length: 25 }, (_, i) => `<line x1="${120 + i * 5}" y1="32" x2="${120 + i * 5}" y2="80"/>`).join('') + Array.from({ length: 9 }, (_, i) => `<line x1="120" y1="${32 + i * 6}" x2="240" y2="${32 + i * 6}"/>`).join('') + `</g>`
     + `<path d="M120 80 V32 H240 V80" fill="none" stroke="#f4f4f4" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/><path d="M118 80 V30 H242 V80" fill="none" stroke="#000" stroke-width="1" opacity=".35"/>`;
   // the route: a glowing tactical line
   o += `<path d="${d}" fill="none" stroke="#f2cf5b" stroke-opacity=".5" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/><path d="${d}" fill="none" stroke="#fff3c2" stroke-width="2.6" stroke-dasharray="10 8" stroke-linecap="round"/>`;
   // corner flags
-  [[8, 80, 1], [352, 80, -1], [8, 1392, 1], [352, 1392, -1]].forEach(([x, y, s]) => { const t = y < 700 ? y : y - 30; o += `<rect x="${x - 1}" y="${t}" width="2" height="30" fill="#e8e8e8"/><polygon points="${x + s},${t} ${x + 14 * s},${t + 5} ${x + s},${t + 10}" fill="#d6453d"/>`; });
+  [[8, 80, 1], [352, 80, -1], [8, MH - 8, 1], [352, MH - 8, -1]].forEach(([x, y, s]) => { const t = y < 700 ? y : y - 30; o += `<rect x="${x - 1}" y="${t}" width="2" height="30" fill="#e8e8e8"/><polygon points="${x + s},${t} ${x + 14 * s},${t + 5} ${x + s},${t + 10}" fill="#d6453d"/>`; });
   o += `<rect width="${MW}" height="${MH}" fill="url(#vg)"/><rect width="${MW}" height="260" fill="url(#fl)"/>`;
   mapSVGCache = o; return o;
 }
@@ -1375,8 +1423,8 @@ const packSVG = () => '<svg viewBox="0 0 30 40"><defs><linearGradient id="cg" x1
 let jShown = null, jScroll = true; // jShown: the stop the avatar was last shown at (so it can hop to the new one); jScroll: scroll the map to the current stop
 function renderJourney(){
   const box = $('journey'), j = ensureJourney(), steps = jSteps(j), me = curPlayer(); box.textContent = '';
-  const pending = j.step >= 9, curGame = steps[j.step], pct = (x, y) => `left:${(x / MW * 100).toFixed(2)}%;top:${(y / MH * 100).toFixed(2)}%`;
-  const head = mk('div', 'jhead'); head.append(mk('span', '', 'המסלול שלי'), mk('small', '', pending ? 'המסלול הושלם – זמן לבעוט לשער!' : `שלב ${j.step + 1} מתוך 9`)); box.appendChild(head);
+  const pending = j.step >= JN, curGame = steps[j.step], pct = (x, y) => `left:${(x / MW * 100).toFixed(2)}%;top:${(y / MH * 100).toFixed(2)}%`;
+  const head = mk('div', 'jhead'); head.append(mk('span', '', 'המסלול שלי'), mk('small', '', pending ? 'המסלול הושלם – זמן לבעוט לשער!' : `שלב ${j.step + 1} מתוך ${JN}`)); box.appendChild(head);
   const w = mk('div', 'jmapw'); w.innerHTML = `<svg viewBox="0 0 ${MW} ${MH}" preserveAspectRatio="none">${mapSVG()}</svg>`; box.appendChild(w);
   // gifts on the path where a card is given, and the big prize at the goal
   [0, 3, 6].forEach(i => { const a = JPTS[i], b = JPTS[i + 1], g = mk('div', 'mgift' + (i < j.step ? ' got' : '')); const got = i < j.step && j.got && CARDS.find(c => c.id === j.got[i]); if (got) { g.classList.add('card'); g.innerHTML = cardSVG(got, true); } else g.innerHTML = i < j.step ? checkSVG() : packSVG(); g.style.cssText = pct(a[0] + (b[0] - a[0]) * .42, a[1] + (b[1] - a[1]) * .42); w.appendChild(g); });
@@ -1384,7 +1432,7 @@ function renderJourney(){
   const net = mk('div', 'jnet'); net.style.cssText = `left:${(120 / MW * 100).toFixed(2)}%;top:${(24 / MH * 100).toFixed(2)}%;width:${(120 / MW * 100).toFixed(2)}%;height:${(56 / MH * 100).toFixed(2)}%`; w.appendChild(net);
   const kp = mk('div', 'kp'); kp.innerHTML = keeperSVG(); kp.style.cssText = pct(JKEEP[0], JKEEP[1]); w.appendChild(kp);
   const ball = document.createElement('button'); ball.className = 'jball' + (pending ? ' ready' : ''); ball.innerHTML = ballSVG(); ball.style.cssText = pct(JBALL[0], JBALL[1]); ball.setAttribute('aria-label', 'בעטו לשער');
-  ball.onclick = () => pending ? scoreFinalGoal() : toast('קודם משלימים את כל המסלול ⚽'); w.appendChild(ball);
+  ball.onclick = () => pending ? openKick() : toast('קודם משלימים את כל המסלול ⚽'); w.appendChild(ball);
   const big = kp;
   let curNode = null;
   steps.forEach((g, i) => {
@@ -1403,7 +1451,7 @@ function renderJourney(){
   });
   // his shirt stands on the current stop, and hops along the path to the new one after a game
   const av = mk('div', 'mav'); av.innerHTML = me ? shirtSVG(me.color, me.num) : '⚽'; w.appendChild(av);
-  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= 9 ? 0 : 62}px)`; };
+  const place = (i) => { const [x, y] = jPos(i); av.style.left = (x / MW * 100).toFixed(2) + '%'; av.style.top = `calc(${(y / MH * 100).toFixed(2)}% - ${i >= JN ? 0 : 62}px)`; };
   const from = jShown == null || jShown > j.step ? j.step : jShown; place(from);
   if (from < j.step) setTimeout(() => { av.classList.add('mv'); place(j.step); setTimeout(() => av.classList.remove('mv'), 1250); }, 500);
   jShown = j.step;
@@ -1413,19 +1461,43 @@ function renderJourney(){
   const shelf = mk('div', 'shelf'); if (n) state.trophies.slice(-12).forEach((t, i) => shelf.appendChild(mk('span', '', TROPHY_ICONS[Math.min(n - Math.min(n, 12) + i, TROPHY_ICONS.length - 1)]))); else shelf.appendChild(mk('i', '', '🏆🏆🏆'));
   cab.append(mk('b', '', n ? `🏆 ארון הגביעים (${n})` : '🏆 ארון הגביעים – עוד ריק, סיימו מסלול!'), shelf);
 }
-// the final shot: the ball flies into the corner, the keeper dives the wrong way, GOAL! -> then the big prize
-let shooting = false;
-function scoreFinalGoal(){
-  if (shooting) return; shooting = true; ensureAudio();
-  const w = document.querySelector('.jmapw'), ball = w.querySelector('.jball'), kp = w.querySelector('.kp'), av = w.querySelector('.mav');
-  ball.classList.remove('ready'); av.classList.add('kick'); tone([260, 180], .08);
-  const right = Math.random() < .5, tx = right ? 214 : 146;
-  setTimeout(() => { ball.classList.add('fly'); ball.style.left = (tx / MW * 100).toFixed(2) + '%'; ball.style.top = (50 / MH * 100).toFixed(2) + '%'; kp.classList.add(right ? 'dl' : 'dr'); }, 250);
-  setTimeout(() => { w.classList.add('scored'); w.appendChild(mk('div', 'jgoal', 'גוווול!')); sGoal(); confetti(); tone([523, 659, 784, 1046, 1318], .12); }, 1000);
-  setTimeout(() => { confetti(); sGoal(); }, 1900);
-  setTimeout(() => { shooting = false; startPrize(); }, 3100);
+// The final penalty: the screen zooms in on the goal and the goalkeeper. He taps where to shoot; the keeper guesses a side.
+// He must score to open the prize (after two saves in a row the keeper guesses wrong, so it always ends in a goal).
+let K = null;
+function openKick(){
+  if (K && K.open) return; ensureAudio();
+  K = { open: true, lock: false, saves: 0 }; const o = $('kick');
+  $('kKp').innerHTML = '<div class="kki">' + keeperSVG() + '</div>'; $('kBall').innerHTML = ballSVG(); $('kGoalBanner').hidden = true;
+  o.classList.add('on'); kickReset(); document.body.classList.remove('onhome');
 }
-
+function kickReset(){
+  const b = $('kBall'), kp = $('kKp'); b.style.transition = 'none'; b.style.transform = ''; b.style.opacity = ''; kp.className = 'kkp'; kp.removeAttribute('style'); void b.offsetWidth; b.style.transition = '';
+  K.lock = false; $('kAim').hidden = true; $('kGoal').classList.remove('scored'); $('kMsg').textContent = 'לחצו על המקום בשער שבו רוצים לבעוט!';
+}
+$('kGoal').onpointerdown = (e) => {
+  if (!K || !K.open || K.lock) return; K.lock = true;
+  const g = $('kGoal').getBoundingClientRect(), b = $('kBall').getBoundingClientRect(), kp = $('kKp');
+  const rx = (e.clientX - g.left) / g.width, ry = (e.clientY - g.top) / g.height, col = rx < 1 / 3 ? 0 : rx < 2 / 3 ? 1 : 2;
+  let kc = Math.random() * 3 | 0; if (K.saves >= 2) kc = (col + 1 + (Math.random() * 2 | 0)) % 3;
+  const saved = kc === col && ry > .2, aim = $('kAim'); // the very top corners are out of the keeper's reach
+  aim.style.left = (e.clientX - g.left) + 'px'; aim.style.top = (e.clientY - g.top) + 'px'; aim.hidden = false;
+  const dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), ball = $('kBall');
+  tone([260, 180], .08); ball.style.transition = 'transform .65s cubic-bezier(.2,.7,.3,1)'; ball.style.transform = `translate(${dx}px, ${dy}px) scale(.5) rotate(600deg)`;
+  setTimeout(() => { // the keeper dives (a little late, he has to react)
+    kp.classList.add('dive'); kp.style.left = (kc * 28 + 22) + '%'; kp.style.bottom = Math.max(0, (1 - ry) * 100 - 22) + '%';
+    kp.style.transform = `translateX(-50%) rotate(${kc === 0 ? -62 : kc === 2 ? 62 : 0}deg) scale(${kc === 1 ? 1.15 : 1})`;
+  }, 180);
+  setTimeout(() => {
+    if (saved) {
+      sMiss(); $('kMsg').textContent = 'השוער תפס! 🧤 נסו שוב – בצד אחר'; K.saves++; ball.style.transition = 'transform .5s ease-in, opacity .5s'; ball.style.transform = `translate(${dx * .85}px, ${dy + 70}px) scale(.5) rotate(900deg)`; ball.style.opacity = '.0';
+      setTimeout(() => { if (K && K.open) kickReset(); }, 1700);
+    } else {
+      $('kGoal').classList.add('scored'); $('kGoalBanner').hidden = false; sGoal(); confetti(); tone([523, 659, 784, 1046, 1318], .12); $('kMsg').textContent = '';
+      setTimeout(() => { confetti(); sGoal(); }, 900);
+      setTimeout(() => { $('kick').classList.remove('on'); K.open = false; document.body.classList.add('onhome'); startPrize(); }, 2600);
+    }
+  }, 800);
+};
 
 // ---- the big prize: card pack -> stadium celebration -> medal -> trophy ----
 let PZ = null, pzIv = 0;
@@ -1478,15 +1550,15 @@ function prizeFinish(){
   if (comp) setTimeout(() => megaCelebrate(comp.completes), 400);
 }
 
-function showResult({ ball, title, text, score, scoreLbl, stat, statLbl, card, celebrate, quest, notDone }){
+function showResult({ ball, title, text, score, scoreLbl, stat, statLbl, card, celebrate, quest, notDone, extra }){
   const jr = journeyAdvance(!notDone); if (!card && jr.card) card = jr.card; if (!quest && jr.msg) quest = jr.msg;
-  if (jr.counted) return journeyFinishStop(jr, card); // a map game: no result screen, straight back to the map
+  if (jr.counted) return journeyFinishStop(jr, card, extra); // a map game: no result screen, straight back to the map
   $('resBall').textContent = ball; $('resTitle').textContent = title; $('resText').textContent = text;
   const sv_ = score != null ? score : stat; $('resStat').hidden = sv_ == null;
   if (sv_ != null) { $('resTime').textContent = sv_; $('resLbl').textContent = score != null ? (scoreLbl || 'שערים') : statLbl; }
   const me = curPlayer(), w = $('resWho'); w.textContent = '';
   if (me) { const sv = document.createElement('span'); sv.innerHTML = shirtSVG(me.color, me.num); const n = document.createElement('b'); n.textContent = me.name; w.append(sv, n); }
-  $('resRec').textContent = ''; $('resSay').hidden = true;
+  $('resRec').textContent = ''; $('resSay').hidden = true; { const ex = $('resExtra'); ex.textContent = ''; if (extra) ex.appendChild(extra); }
   $('resQuest').textContent = quest || '';
   const rc = $('resCard'); rc.textContent = '';
   if (card) { const d = document.createElement('div'); d.className = 'pop'; d.innerHTML = cardSVG(card, true); const t = document.createElement('div'); t.className = 'rec'; t.textContent = 'זכיתם בקלף: ' + card.name + '!'; rc.append(d, t); }
@@ -1553,16 +1625,27 @@ function gwTop(min, ok = () => true){
 }
 // Focus: a starred word always comes first; a starred letter shows up 3 times as often.
 const isFocusW = (w) => !!state.focus.words[wkey(w)], isFocusL = (l) => !!state.focus.letters[String(l).toUpperCase()];
-const weightedLetters = (arr) => arr.flatMap(l => isFocusL(l) ? [l, l, l] : [l]);
+const weightedLetters = (arr) => arr.flatMap(l => isFocusL(l) ? [l, l, l, l] : [l]);
+// A starred (new) letter must show up a lot: at least every second pick is one of the starred letters.
+const pickLetter = (arr) => { const f = arr.filter(isFocusL); return f.length && Math.random() < .5 ? f[Math.random() * f.length | 0] : arr[Math.random() * arr.length | 0]; };
+function letterSeq(letters, n){ // n question letters; the starred letters fill every second place
+  const f = letters.filter(isFocusL), rest = letters.filter(l => !isFocusL(l));
+  if (!f.length || !rest.length) return padTo(shuffle(letters), n);
+  const out = [], par = Math.random() < .5 ? 0 : 1; let fi = [], ri = [];
+  for (let i = 0; i < n; i++) {
+    if ((i + par) % 2 === 0) { if (!fi.length) fi = shuffle(f); out.push(fi.pop()); } else { if (!ri.length) ri = shuffle(rest); out.push(ri.pop()); }
+  }
+  return out;
+}
 function smartOrder(pool){
   const st = state.wstats;
-  return pool.map(w => { const x = st[wkey(w)] || { n: 0, m: 0 }; return { w, k: x.n - 2 * Math.min(x.m, 3) + Math.random() * 1.5 - (isFocusW(w) ? 100 : 0) }; })
+  return pool.map(w => { const x = st[wkey(w)] || { n: 0, m: 0 }; return { w, k: x.n - 2 * Math.min(x.m, 3) + Math.random() * 1.5 - (isFocusW(w) ? 100 : 0) - (isFocusL(w.word[0]) ? 50 : 0) }; })
     .sort((a, b) => a.k - b.k).map(o => o.w);
 }
-function noteWord(word, ok){
+function noteWord(word, ok, almost){
   const k = String(word).toLowerCase(), st = state.wstats[k] || (state.wstats[k] = { n: 0, m: 0 });
   if (!st.n) bumpNewWord(); // first time he meets this word
-  st.n++; st.m = ok ? Math.max(0, st.m - 1) : st.m + 1;
+  st.n++; if (!almost) st.m = ok ? Math.max(0, st.m - 1) : st.m + 1; // 'almost knew' counts as seen, not as a mistake
 }
 const isPen = (m) => m === 'penalty' || m === 'fast';
 function startQuiz(mode, snap){
@@ -1573,9 +1656,9 @@ function startQuiz(mode, snap){
   const vpool = gw().filter(w => w.he);
   if (mode === 'vocab' && new Set(vpool.map(w => w.he)).size < 4) { toast('צריך לפחות 4 מילים עם תרגום בעברית'); return; }
   const rn = snap && snap.rounds ? snap.rounds : state.rounds, padN = mode === 'fast' ? 60 : rn; // Fast Attack needs a long list
-  G = { mode, letters, lpool: padTo(shuffle(weightedLetters(letters)), padN), wpool: padTo(smartOrder(wpool), padN), vpool: padTo(smartOrder(vpool), padN),
-        i: 0, goals: 0, miss: 0, gcount: 0, streak: 0, bestStreak: 0, lock: false, rounds: rn };
-  if (snap && mode !== 'fast') { G.i = Math.max(0, Math.min(rn - 1, snap.i | 0)); G.goals = +snap.goals || 0; G.miss = snap.miss | 0; G.streak = snap.streak | 0; G.bestStreak = snap.bestStreak | 0; G.gcount = snap.gcount | 0; } // continue from where he stopped
+  G = { mode, letters, lpool: letterSeq(letters, padN), wpool: padTo(smartOrder(wpool), padN), vpool: padTo(smartOrder(vpool), padN),
+        i: 0, li: 0, wi: 0, goals: 0, miss: 0, gcount: 0, streak: 0, bestStreak: 0, lock: false, rounds: rn };
+  if (snap && mode !== 'fast') { G.i = Math.max(0, Math.min(rn - 1, snap.i | 0)); G.li = G.wi = G.i >> 1; G.goals = +snap.goals || 0; G.miss = snap.miss | 0; G.streak = snap.streak | 0; G.bestStreak = snap.bestStreak | 0; G.gcount = snap.gcount | 0; } // continue from where he stopped
   $('play').classList.toggle('pen', isPen(mode));
   if (mode === 'fast') { G.rounds = 1e9; show('play'); startClock($('clock'), 45000, finishFast); }
   else { show('play'); startClock($('clock')); }
@@ -1589,9 +1672,14 @@ function nextQ(){
   const pen = isPen(G.mode);
   const kind = G.mode === 'vocab' ? 'vocab' : (G.mode === 'words' || (pen && G.i % 2 === 1 && G.wpool.length)) ? 'word' : 'letter';
   let item, answer;
-  if (kind === 'vocab') { item = G.vpool[G.i % G.vpool.length]; answer = item.he; G.cur = item.word; }
-  else if (kind === 'word') { item = G.wpool[G.i % G.wpool.length]; answer = item.word[0].toUpperCase(); }
-  else { item = G.lpool[G.i % G.lpool.length]; answer = item; }
+  if (G.retry && G.sel && G.sel.kind === kind) ({ item, answer } = G.sel); // after a too-quick guess the same question comes back
+  else {
+    if (kind === 'vocab') { item = G.vpool[G.i % G.vpool.length]; answer = item.he; G.cur = item.word; }
+    else if (kind === 'word') { item = G.wpool[G.wi++ % G.wpool.length]; answer = item.word[0].toUpperCase(); }
+    else { item = G.lpool[G.li++ % G.lpool.length]; answer = item; } // separate counters, so the penalty game (letter / word / letter...) uses every item of both lists
+    G.sel = { kind, item, answer };
+  }
+  if (kind === 'vocab') G.cur = item.word;
   G.answer = answer; G.curW = kind === 'letter' ? '' : item.word; G.kind = kind; G.qStart = performance.now();
   const wrong = kind === 'vocab' ? shuffle([...new Set(state.words.filter(w => w.he && w.he !== answer).map(w => w.he))]).slice(0, 3)
     : shuffle(G.letters.filter(l => l !== answer)).slice(0, 3); // only the selected letters
@@ -1600,7 +1688,7 @@ function nextQ(){
   const hint = document.createElement('div'); hint.className = 'hint';
   if (kind === 'vocab') {
     if (artOf(item)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(item); p.appendChild(im); }
-    else { const e = document.createElement('div'); e.className = 'pic'; e.textContent = item.emoji || '❓'; p.appendChild(e); }
+    else if (item.emoji) { const e = document.createElement('div'); e.className = 'pic'; e.textContent = item.emoji; p.appendChild(e); }
     const wd = document.createElement('div'); wd.className = 'big'; wd.style.fontSize = item.word.length > 9 ? '34px' : '48px'; wd.textContent = item.word;
     hint.textContent = 'מה פירוש המילה?'; sp.onclick = () => speak(item.word); p.append(wd, hint, sp);
     setTimeout(() => speak(item.word), 250);
@@ -1610,7 +1698,7 @@ function nextQ(){
     setTimeout(() => speakLetter(answer), 250);
   } else {
     if (artOf(item)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(item); p.appendChild(im); }
-    else { const e = document.createElement('div'); e.className = 'pic'; e.textContent = item.emoji || '❓'; p.appendChild(e); }
+    else if (item.emoji) { const e = document.createElement('div'); e.className = 'pic'; e.textContent = item.emoji; p.appendChild(e); } // a word without a picture is only heard
     hint.textContent = 'באיזו אות מתחילה המילה?'; sp.onclick = () => speak(item.word); p.append(hint, sp);
     setTimeout(() => speak(item.word), 250);
   }
@@ -1709,7 +1797,7 @@ function finishQuiz(){
 }
 
 /* ---------- catch the falling balls ---------- */
-function startCatch(kind, snap){
+function startCatch(kind, snap, cs){
   const word = kind === 'word';
   const pool = word ? picWords(10) : [];
   if (word && pool.length < 5) { toast('צריך לפחות 5 מילים עם תמונה'); return; }
@@ -1717,13 +1805,13 @@ function startCatch(kind, snap){
   const cv = $('cv'), dpr = window.devicePixelRatio || 1;
   cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
   const W = cv.clientWidth, H = cv.clientHeight;
-  C = { kind, mode: word ? 'catchw' : 'catch', letters: state.letters.slice(), wl: weightedLetters(state.letters), pool, q: [], imgs: {}, score: snap ? (snap.score | 0) : 0, lives: snap ? Math.max(1, Math.min(3, snap.lives | 0)) : 3, goal: snap && snap.goal ? snap.goal : state.rounds, items: [], kx: W / 2, ky: H - 70, W, H, dpr, run: true, spawn: 0, last: performance.now(), target: '' };
+  C = { kind, cs, mode: word ? 'catchw' : 'catch', letters: state.letters.slice(), wl: weightedLetters(state.letters), pool, q: [], imgs: {}, score: snap ? (snap.score | 0) : 0, lives: snap ? Math.max(1, Math.min(3, snap.lives | 0)) : 3, goal: snap && snap.goal ? snap.goal : state.rounds, items: [], kx: W / 2, ky: H - 70, W, H, dpr, run: true, spawn: 0, last: performance.now(), target: '' };
   pool.forEach(w => { const u = artOf(w); if (u) { const im = new Image(); im.src = u; C.imgs[wkey(w)] = im; } });
   const hud = () => {
     $('cLives').textContent = '❤️'.repeat(C.lives) + '🖤'.repeat(3 - C.lives); $('cScore').textContent = C.score + '/' + C.goal;
     const t = $('cTarget');
     if (word) { const w = C.target ? C.target.word : ''; t.innerHTML = w ? `<span style="color:#e53935">${esc(w[0])}</span>${esc(w.slice(1))}` : '?'; t.style.fontSize = w.length > 8 ? '18px' : '28px'; }
-    else { t.textContent = C.target ? C.target + ' ' + C.target.toLowerCase() : '?'; t.style.fontSize = ''; }
+    else { t.textContent = !C.target ? '?' : C.cs === 'U' ? C.target : C.cs === 'L' ? C.target.toLowerCase() : C.target + ' ' + C.target.toLowerCase(); t.style.fontSize = ''; }
   };
   C.hud = hud;
   C.newTarget = () => {
@@ -1731,7 +1819,7 @@ function startCatch(kind, snap){
       if (!C.q.length) C.q = smartOrder(C.pool);
       let w = C.q.shift(); if (C.target && wkey(w) === wkey(C.target) && C.q.length) { const n = C.q.shift(); C.q.push(w); w = n; }
       C.target = w; hud(); speak(w.word);
-    } else { const o = weightedLetters(C.letters.filter(l => l !== C.target)); C.target = o[Math.random() * o.length | 0]; hud(); speakLetter(C.target); }
+    } else { C.target = pickLetter(C.letters.filter(l => l !== C.target)); hud(); speakLetter(C.target); }
   };
   const say = $('cSay'); say.hidden = !word; say.onclick = () => C && C.run && C.target && (word ? speak(C.target.word) : speakLetter(C.target));
   C.newTarget(); startClock($('cClock'));
@@ -1765,7 +1853,7 @@ function catchLoop(now){
       C.items.push({ x: 36 + Math.random() * (C.W - 72), y: -40, v: 120 + Math.min(C.score, 12) * 12 + Math.random() * 30, w });
     } else {
     const l = Math.random() < .45 ? C.target : C.wl[Math.random() * C.wl.length | 0];
-    C.items.push({ x: 28 + Math.random() * (C.W - 56), y: -30, v: 130 + Math.min(C.score, 12) * 14 + Math.random() * 40, l, t: Math.random() < .5 ? l : l.toLowerCase() }); // l = the letter, t = how it is drawn (capital or small)
+    C.items.push({ x: 28 + Math.random() * (C.W - 56), y: -30, v: 130 + Math.min(C.score, 12) * 14 + Math.random() * 40, l, t: C.cs === 'U' ? l : C.cs === 'L' ? l.toLowerCase() : Math.random() < .5 ? l : l.toLowerCase() }); // l = the letter, t = how it is drawn (capital or small; the two ball-catching games use only one kind)
     }
   }
   for (const it of C.items) {
@@ -1799,7 +1887,7 @@ function catchLoop(now){
 }
 
 /* ---------- shared finish for hunt + maze (+3s per mistake so tapping at random doesn't win) ---------- */
-function pickTarget(){ const a = weightedLetters(state.letters); return a[Math.random() * a.length | 0]; }
+function pickTarget(){ return pickLetter(state.letters); }
 function finishFind(mode, mistakes, text){
   stopClock(); const r = state.records; r.matches++;
   const qr = questCheck(mode, { mist: mistakes }), card = qr.card;
@@ -1827,7 +1915,7 @@ function startHunt(snap){
     const b = document.createElement('button'); b.className = 'ht' + (t.good ? ' good' : '');
     if (t.word) {
       if (artOf(t.word)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(t.word); b.appendChild(im); }
-      else { const e = document.createElement('span'); e.className = 'we'; e.textContent = t.word.emoji || '❓'; b.appendChild(e); }
+      else if (t.word.emoji) { const e = document.createElement('span'); e.className = 'we'; e.textContent = t.word.emoji; b.appendChild(e); }
       const w = document.createElement('span'); w.className = 'ww'; w.textContent = t.word.word; b.appendChild(w);
     } else b.textContent = t.t;
     b.onclick = () => {
@@ -1902,7 +1990,7 @@ function startFlashSet(cat){
   const base = cat === 'letters' ? gw().filter(w => state.letters.includes(w.word[0].toUpperCase())) : cat === 'all' ? gw() : gw().filter(w => w.cat === cat);
   const pool = smartOrder(base);
   if (!pool.length) { toast('אין מילים בסט הזה'); return;}
-  FL = { words: pool.slice(0, state.rounds), i: 0, ok: 0, missed: [], shown: false };
+  FL = { words: pool.slice(0, state.rounds), i: 0, ok: 0, almost: 0, missed: [], almostW: [], shown: false };
   show('flash'); flashNext();
 }
 function flashNext(){
@@ -1919,23 +2007,33 @@ $('fcCard').onclick = () => {
   const w = FL.words[FL.i]; speak(w.word);
   if (FL.shown) return; FL.shown = true;
   const c = $('fcCard'); c.textContent = '';
-  if (artOf(w)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(w); c.appendChild(im); } else c.appendChild(mk('div', 'fe', w.emoji || '❓'));
-  c.append(mk('div', 'fw', w.word)); if (w.he) c.appendChild(mk('div', 'fhe', w.he)); c.appendChild(mk('div', 'fh', 'ידעתם? סמנו ✓ או ✗'));
+  if (artOf(w)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(w); c.appendChild(im); } else if (w.emoji) c.appendChild(mk('div', 'fe', w.emoji));
+  c.append(mk('div', 'fw', w.word)); if (w.he) c.appendChild(mk('div', 'fhe', w.he)); c.appendChild(mk('div', 'fh', 'ידעתם? סמנו ✓ / 🤏 / ✗'));
   $('fcMarks').hidden = false;
 };
-function flashMark(ok){
+function flashMark(kind){ // 'ok' | 'almost' | 'no'
   if (!FL || !FL.shown) return;
-  const w = FL.words[FL.i]; noteWord(w.word, ok); if (ok) { FL.ok++; sPop(); } else { FL.missed.push(w.word); sMiss(); }
+  const w = FL.words[FL.i]; noteWord(w.word, kind === 'ok', kind === 'almost');
+  if (kind === 'ok') { FL.ok++; sPop(); } else if (kind === 'almost') { FL.almost++; FL.almostW.push(w.word); sPop(); } else { FL.missed.push(w.word); sMiss(); }
   FL.shown = false; FL.i++; flashNext();
 }
 document.querySelectorAll('[data-fset]').forEach(b => b.addEventListener('click', () => startFlashSet(b.dataset.fset)));
 $('fcPickNo').onclick = () => $('fcPick').classList.remove('on');
-$('fcYes').onclick = () => flashMark(true); $('fcNo').onclick = () => flashMark(false);
+$('fcYes').onclick = () => flashMark('ok'); $('fcAlmost').onclick = () => flashMark('almost'); $('fcNo').onclick = () => flashMark('no');
+// How the flashcards went: known / almost known / not known, as numbers and a bar.
+function flashStats(ok, almost, miss, practice){
+  const n = ok + almost + miss || 1, box = mk('div', 'fstats'), row = mk('div', 'fsrow');
+  [[ok, 'ידעתי', 'ok', '✓'], [almost, 'כמעט ידעתי', 'al', '🤏'], [miss, 'לא ידעתי', 'no', '✗']].forEach(([v, l, c, i]) => { const d = mk('div', 'fsc ' + c); d.append(mk('b', '', v), mk('span', '', i + ' ' + l)); row.appendChild(d); });
+  const bar = mk('div', 'fsbar'); [ok, almost, miss].forEach((v, i) => { if (v) { const e = mk('i', 'k' + i); e.style.flex = v; bar.appendChild(e); } });
+  box.append(row, bar, mk('div', 'fspct', `ידעתם ${Math.round(ok / n * 100)}% מהמילים` + (almost ? ` (ועוד ${almost} כמעט)` : '')));
+  if (practice.length) box.appendChild(mk('div', 'fsprac', 'כדאי לתרגל: ' + practice.join(', ')));
+  return box;
+}
 function finishFlash(){
-  const n = FL.words.length, ok = FL.ok, r = state.records; r.matches++;
-  const qr = questCheck('flash', { ratio: ok / n }), card = qr.card, miss = FL.missed.length ? ' כדאי לתרגל: ' + FL.missed.join(', ') + '.' : ' מושלם!';
-  showResult({ ball: ok === n ? '🏆' : ok >= n * .6 ? '🥈' : '📚', title: ok === n ? 'ידעתם הכל!' : ok >= n * .6 ? 'כל הכבוד!' : 'ממשיכים ללמוד!',
-    text: `ידעתם ${ok} מתוך ${n} מילים.` + miss, score: ok, scoreLbl: 'מילים שידעתם', timeNote: '', card, celebrate: ok >= n * .6, quest: qr.msg });
+  const n = FL.words.length, ok = FL.ok, al = FL.almost, miss = FL.missed.length, r = state.records; r.matches++;
+  const good = (ok + al * .5) / n, qr = questCheck('flash', { ratio: good }), card = qr.card;
+  showResult({ ball: ok === n ? '🏆' : good >= .6 ? '🥈' : '📚', title: ok === n ? 'ידעתם הכל!' : good >= .6 ? 'כל הכבוד!' : 'ממשיכים ללמוד!',
+    text: `עברתם על ${n} מילים.`, extra: flashStats(ok, al, miss, [...FL.missed, ...FL.almostW]), card, celebrate: good >= .6, quest: qr.msg });
 }
 
 /* ---------- memory cards ---------- */
@@ -1983,7 +2081,7 @@ function pickPics(list, n, avoid = new Set()){ // n words with different picture
   for (const w of list) { const k = picKey(w); if (seen.has(k)) continue; seen.add(k); out.push(w); if (out.length === n) break; }
   return out;
 }
-function picNode(w, tag, cls){ const a = artOf(w); if (a) { const im = document.createElement('img'); im.alt = ''; im.src = a; return im; } return mk(tag || 'span', cls || 'pe', w.emoji || '❓'); }
+function picNode(w, tag, cls){ const a = artOf(w); if (a) { const im = document.createElement('img'); im.alt = ''; im.src = a; return im; } return mk(tag || 'span', cls || 'pe', w.emoji || '🔤'); }
 
 function startWMem(snap){
   let cards = null;
@@ -2181,7 +2279,7 @@ function renderParents(){
   state.words.forEach(w => {
     const row = document.createElement('div'); row.className = 'w';
     const th = document.createElement('div'); th.className = 'th';
-    if (artOf(w)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(w); th.appendChild(im); } else th.textContent = w.emoji || '❓';
+    if (artOf(w)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(w); th.appendChild(im); } else th.textContent = w.emoji || w.word[0].toUpperCase();
     const nm = document.createElement('div'); nm.className = 'nm'; nm.append(w.word); if (w.he) nm.appendChild(mk('small', '', w.he));
     const pic = document.createElement('label'); pic.className = 'btn small ghost'; pic.style.margin = '0'; pic.title = 'החלפת תמונה'; pic.append('📷');
     const fi = document.createElement('input'); fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true; pic.appendChild(fi);
@@ -2332,6 +2430,7 @@ $('geSave').onclick = () => {
   if (GE.kind === 'words' && GE.sel.size < GE_MIN) { toast(`בחרו לפחות ${GE_MIN} מילים`); return; }
   if (!GE.sel.size) { toast('בחרו לפחות פריט אחד'); return; }
   const items = [...GE.sel]; let g = GE.id ? grpOf(GE.id) : null;
+  if (g && GE.kind === 'letters') items.filter(l => !g.items.includes(l)).forEach(l => { state.focus.letters[l] = true; }); // a letter added to a group is new to him: it gets the star (more practice)
   if (g) { g.name = name; g.items = items; } else { g = { id: 'g' + Date.now().toString(36), kind: GE.kind, name, items }; state.groups.push(g); }
   applyActiveLetters(state); save(); renderParents(); show('parents'); toast('הקבוצה נשמרה ✓');
 };
@@ -2362,7 +2461,6 @@ $('wAdd').onclick = () => {
   const word = $('wInput').value.trim();
   if (!/^[A-Za-z][A-Za-z '\-]*$/.test(word)) { toast('יש להזין מילה באנגלית'); return; }
   const emoji = $('wEmoji').value.trim();
-  if (!emoji && !pendingImg) { toast('הוסיפו אימוג׳י או תמונה'); return; }
   state.words.push({ id: 'w' + Date.now().toString(36), word, emoji, img: pendingImg, he: $('wHe').value.trim().slice(0, 24), cat: '' });
   pendingImg = ''; $('wInput').value = ''; $('wEmoji').value = ''; $('wHe').value = ''; $('wFileName').textContent = ''; $('wFile').value = '';
   save(); renderParents(); toast('המילה נוספה ✓');
@@ -2399,7 +2497,7 @@ function renderBook(L){
   const grid = mk('div', 'wcards');
   state.words.filter(w => w.word[0].toUpperCase() === bookLetter).forEach(w => {
     const wc = mk('button', 'wc');
-    if (artOf(w)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(w); wc.appendChild(im); } else wc.appendChild(mk('span', 'we', w.emoji || '❓'));
+    if (artOf(w)) { const im = document.createElement('img'); im.alt = ''; im.src = artOf(w); wc.appendChild(im); } else if (w.emoji) wc.appendChild(mk('span', 'we', w.emoji));
     const t = mk('span', ''); t.append(mk('span', 'hl', w.word[0]), document.createTextNode(w.word.slice(1))); wc.appendChild(t);
     if (w.he) wc.appendChild(mk('span', 'whe', w.he));
     wc.onclick = () => speak(w.word); grid.appendChild(wc);
